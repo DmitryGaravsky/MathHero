@@ -18,3 +18,15 @@ and both languages as applicable.
 The coordinator owns stage branches, PR review, release integration and
 publication. The [delivery record](../DELIVERY-LONG-DIVISION.md) tracks
 acceptance. See [build and release](RELEASE.md) for deployment details.
+
+## Branch protection
+
+As configured on 29 November 2026, `main` requires a pull request, a successful
+`verify` check from GitHub Actions on an up-to-date branch, and resolved review
+conversations. These rules also apply to administrators. Force pushes and
+deleting `main` are disabled. No second GitHub reviewer is required for this
+single-owner repository; coordinator review still precedes release integration.
+
+GitHub automatically deletes merged head branches. Remove other temporary
+branches only after checking that their commits are retained in the intended
+integration or main history. Keep the active release branch through delivery.

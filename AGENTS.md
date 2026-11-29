@@ -2,6 +2,17 @@
 
 Status: active engineering and coordination instructions.
 
+## Protected main and branch cleanup
+
+`main` requires a pull request, an up-to-date successful `verify` check from
+GitHub Actions, and resolved review conversations. Protection applies to
+administrators; force pushes and branch deletion are disabled. The required
+GitHub reviewer count is zero for this single-owner project; coordinator
+review remains part of the delivery process. Never bypass branch protection.
+Merged head branches are automatically deleted on GitHub. Before deleting
+other temporary refs, verify that their commits are retained in the intended
+integration or main history. Keep the active release branch through delivery.
+
 ## MathHero 1.3.0 release scope
 
 The user authorized implementation on 29 November 2026 after the design chat.
