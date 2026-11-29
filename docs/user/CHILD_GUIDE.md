@@ -1,7 +1,8 @@
 # Child guide
 
 In the app, names follow the selected Spanish or Russian language. Child mode
-opens with a choice of multiplication tables or column arithmetic.
+opens with two cards. Tap the counters for multiplication tables or the
+notebook to choose Addition, Subtraction or Division.
 
 ## Multiplication tables
 
@@ -18,7 +19,7 @@ opens with a choice of multiplication tables or column arithmetic.
 The multiplication progress and achievements on Home describe your work
 with the tables.
 
-## Column arithmetic
+## Column addition and subtraction
 
 1. Tap the notebook card, then choose Addition or Subtraction. Each operation
    has its own saved exercise.
@@ -62,3 +63,45 @@ synthetic saved draft of `604 − 187`, with dots above the lending digits,
 | <img src="../assets/child-home-light.png" alt="Home with multiplication and column arithmetic cards" width="290"> | <img src="../assets/column-subtraction-dark.png" alt="604 minus 187 with borrow dots and a partial answer of 17" width="290"> |
 
 </details>
+
+## Long division
+
+1. Open the notebook and choose Division. A full session has four examples.
+   Each uses a three-digit number, a divisor from 1 to 9 and a final remainder
+   of zero. The exercise opens ready for you to work independently. The number
+   to divide is on the left, with the divisor and quotient stacked on the right.
+2. Start with the leftmost digit. If it is smaller than the divisor, tap the
+   second digit to include both. The thin bracket shows the block you picked.
+   The shaded band follows the working column and the outline shows where
+   your next keypad digit will go.
+3. Enter the quotient digit, the product to subtract and the remainder. Tap a
+   field to select it, then type or erase to edit it. Tap the checkmark once
+   you have entered the whole step. Open Marks if you want to jot a dot in a
+   column. Marks, the band and the first-block bracket keep your independent
+   credit.
+4. After a correct step, tap the next unused digit in the dividend to bring it
+   down beside the previous remainder. Write an explicit quotient zero when
+   needed. Enter a product of zero and write the remainder for that step too.
+5. When a check finds a mistake, the app keeps your entries and points to the
+   first item to revisit. Choose Correct to edit it or Ask for help to see the
+   current calculation. You can also ask for help before checking.
+6. Pause or Save and exit to keep your rows, entries, notes and place.
+   When you return, the same exercise resumes. A correct final step moves to
+   the next exercise after brief feedback during active practice. If you return
+   to saved final feedback, continue with the displayed button.
+
+On a physical keyboard, focus a field, type digits, use Backspace or Delete
+to erase and press Enter to check the row. The on-screen keypad offers the
+same controls by touch.
+
+These examples use test data. The app chooses operands during normal practice.
+
+**Two-digit start · phone, light Spanish.** The checked first step leaves
+the bracket under `15` until the child brings down `6`.
+
+<img src="../assets/division-first-block-light.png" alt="156 divided by 3 with 15 bracketed and the first subtraction checked" width="290">
+
+**Quotient zero · tablet, dark Russian.** The child has brought down `1`
+and entered the zero in the tens place.
+
+<img src="../assets/division-zero-dark.png" alt="816 divided by 4 with a typed quotient zero and the working band on the tens column" width="660">

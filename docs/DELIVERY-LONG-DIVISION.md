@@ -7,7 +7,7 @@ Implementation authorized on 29 November 2026. The design chat is
 pilot defaults are recorded in [the requirements](product/REQUIREMENTS-LONG-DIVISION.md).
 The completed interactive design is a proposal, not separate human UX acceptance.
 
-Target version: 1.3.0. Integration branch: `codex/release-1.3`.
+Release version: 1.3.0. Integration branch: `codex/release-1.3`.
 Baseline: accepted MathHero 1.2, main commit
 `6ba135b121bdd398a871376e7a4dd262ea639c19`.
 Published 1.2 artifact baseline: tag `v1.2.0`, source
@@ -16,7 +16,11 @@ Published 1.2 artifact baseline: tag `v1.2.0`, source
 
 Live distribution is recorded by [GitHub Releases](https://github.com/DmitryGaravsky/MathHero/releases)
 and [deployment CI](https://github.com/DmitryGaravsky/MathHero/actions/workflows/deploy.yml).
-No 1.3 artifact or physical-device check is claimed by this preparation record.
+The dated evidence below identifies tested candidates. The release and deployment
+records identify distributed artifacts and subsequent hosted verification.
+Physical acceptance on iPhone 13 or later and iPad is recorded separately in
+[the 1.3 device checklist](DEVICE-ACCEPTANCE-1.3.md); earlier device sign-offs
+apply only to their respective releases.
 
 ## Sequential stages
 
@@ -25,8 +29,8 @@ No 1.3 artifact or physical-device check is claimed by this preparation record.
 | 1 | Pure arithmetic, draft/session, generation and evidence replay | `01a226ea-57df-77c2-ad07-3f56e6360eb0` | Accepted; [PR #14](https://github.com/DmitryGaravsky/MathHero/pull/14) merged |
 | 2 | Additive persistence, ownership and backup compatibility | `01a22703-e973-72d2-9440-f97990b436f6` | Accepted; [PR #15](https://github.com/DmitryGaravsky/MathHero/pull/15) merged |
 | 3 | Child notebook UI, input, lifecycle and offline resume | `01a22729-75f5-7bb3-be99-7f525e895859` | Accepted; [PR #16](https://github.com/DmitryGaravsky/MathHero/pull/16) merged |
-| 4 | Parent reporting, evidence presentation and accessibility | `01a22760-beb9-7e70-a02b-69d0c6c57b7e` | Local review accepted; integration CI pending |
-| 5 | Release documentation, native upgrades and complete regression | Not started | Pending |
+| 4 | Parent reporting, evidence presentation and accessibility | `01a22760-beb9-7e70-a02b-69d0c6c57b7e` | Accepted; [PR #17](https://github.com/DmitryGaravsky/MathHero/pull/17) merged |
+| 5 | Release documentation, native upgrades and complete regression | `01a22856-a757-73a3-885e-3c80b82fa2a4` | Local review complete; full Linux CI required |
 
 Each stage has its own Sol chat and handoff under `docs/stages/`. The coordinator
 reviews changes, requests corrections, runs relevant checks and merges the stage
@@ -43,7 +47,7 @@ highlight decision was verified in the design chat and included in requirements.
 Local lint and typecheck passed; all 130 unit tests passed, including 27 division
 tests and exhaustive reconstruction of 2,545 exact pairs. The coordinator
 independently reran the unit suite. See [the stage handoff](stages/division-01-engine.md).
-This stage does not integrate the engine into the distributed application.
+At this stage, the engine had not yet been connected to the application UI.
 The full [stage CI](https://github.com/DmitryGaravsky/MathHero/actions/runs/46255249710)
 passed against `15b5050c630cca57638b23d047c27c1e6618a85f` before integration.
 It reported 130 unit tests, 306 browser scenarios, 10 PWA checks and 12 native
@@ -116,12 +120,52 @@ historical proof after a miss and the final Russian current-proof capture.
 Local lint, typecheck and build passed with 153 unit tests. The affected browser
 matrices passed 72 initial and 64 later scenarios; eight proof scenarios passed
 again on the final punctuation-corrected build. See [the stage handoff](stages/division-04-parent.md)
-for exact candidate builds and commands. Full integration CI is pending.
+for exact candidate builds and commands. Full [stage CI](https://github.com/DmitryGaravsky/MathHero/actions/runs/46287969644)
+passed against `48bf1811a42a2836da1f05d19c33b172fa1b3ca0`: 153 unit tests,
+386 browser scenarios, 12 PWA checks and 16 native upgrade checks, with six
+intentional diagnostic duplicates skipped. Integration merged as
+`0c129e06660a314b2543b5b253f13fef47c35d9c`.
 
-Required examples include 648/3, 156/3, 816/4, 840/4 and correction of 100/4.
-Exhaustive arithmetic reconstruction covers all supported exact operand pairs.
-Verify zero versus blank, first-block selection, brought-down digits, frozen
-feedback, help exposure, active timing, stale ownership, transactional restore,
-old backup scopes, and natural update of the published 1.2 offline application.
-Browser emulation is separate from user acceptance on physical iPhone and iPad.
-Never approve a manual publication gate for the user.
+### Stage 5 review — 29 November 2026
+
+The coordinator reviewed the 1.3.0 version metadata, updated English guides,
+v4 backup scope and real 1.2 worker-update scenario. The update test uses two
+clients of the actual published 1.2 artifact. Both retain the old code while
+the candidate waits; closing the final client permits natural activation.
+A new offline window verifies exact cached candidate bytes and preserved
+old data. A second offline launch resumes a division draft, and restoring
+the real old v3 backup leaves all division stores and the local PIN unchanged.
+The coordinator inspected all four new built-app documentation screenshots:
+the checked first-block bracket, explicit quotient zero, report totals and
+full corrected-example history. Their data is synthetic.
+
+The candidate identifies itself as 1.3.0, with Dexie schema 6, native
+IndexedDB version 60 and backup format v4. Worker revision
+`160360311f952c20b471` has SHA-256
+`53a41576991539d868bcb416655564fb6b5dfac136fa90d5af152530bba12127`.
+Its nine precached assets include `assets/index-BdLlbqrv.js` and
+`assets/index-BOaBkAUF.css`. The ten distribution files total 667,508 raw
+bytes. The JS bundle is 591,509 raw bytes and 176,676 gzip bytes with Node's
+defaults; the existing Vite warning above 500 kB remains. See the
+[release handoff](stages/division-05-release.md) for package checks and limits.
+
+Local lint, typecheck, 153 unit tests, 12 PWA checks and 18 native upgrade
+checks passed. The full Windows browser matrix reported 379 passed,
+7 failed and 6 intentional duplicate skips. Isolated runs passed the tablet
+cases, including two restore scenarios that had reached the test timeout.
+Three phone-landscape parent-report cases still missed native fragment
+navigation with tracing enabled. The original cases passed with tracing
+disabled. An experimental click handler did not resolve all traced cases
+and was removed. Production JS and CSS remain byte-identical to the accepted
+stage 4 build. This is an unresolved Windows traced-WebKit testing boundary,
+not a claim that the full local matrix passed. Full Linux PR CI with normal
+tracing is required before integration acceptance.
+
+Automated scenarios cover 648/3, 156/3, 816/4, 840/4 and correction of 100/4,
+zero versus blank, first-block selection, brought-down digits, frozen
+feedback, help exposure, active timing, stale ownership, transactional restore
+and old backup scopes. Browser emulation is separate from physical-device
+acceptance. The dated [device checklist](DEVICE-ACCEPTANCE-1.3.md) records
+that boundary. Independently verified hosted results belong in the linked
+release or deployment record; mechanical publication requires no status edit
+to this document. Only the human may approve a manual publication gate.

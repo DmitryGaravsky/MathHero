@@ -3,8 +3,11 @@
 Implemented locally on 29 November 2026 (Europe/Paris) in
 `codex/division-04-parent`. This candidate reports app version `1.2.0`,
 Dexie schema 6 (native IndexedDB version 60), backup format 4, division
-session schema 1 and selection policy 1. Coordinator local review is accepted;
-full integration CI is pending.
+session schema 1 and selection policy 1. Coordinator acceptance is complete.
+[PR #17](https://github.com/DmitryGaravsky/MathHero/pull/17) was integrated after
+[full CI](https://github.com/DmitryGaravsky/MathHero/actions/runs/46287969644)
+passed 153 unit tests, 386 browser scenarios, 12 PWA checks and 16 native
+upgrade checks, with six intentional diagnostic duplicates skipped.
 
 ## Changes
 
@@ -100,7 +103,6 @@ both the committed proof and the selected locale were visible.
   session if the feature had no earlier miss. Indexed batches bound those
   reads at a time. The overview and ordinary history pages are bounded
   independently of that reconstruction.
-- Coordinator review and full stage PR CI gate integration.
 - Complete release regression, native update acceptance and publishing
   belong to stage 5. Physical acceptance remains pending on iPhone 13 as
   the minimum phone target and on iPad, both in portrait and landscape.

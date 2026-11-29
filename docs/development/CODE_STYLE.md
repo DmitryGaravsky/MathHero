@@ -1,6 +1,6 @@
 # Code and documentation style
 
-Development conventions for MathHero 1.2.
+Development conventions for MathHero 1.3.0.
 
 - Write repository documentation and source comments in English. Keep visible
   app strings in the ES and RU catalogs with matching keys and parameters.

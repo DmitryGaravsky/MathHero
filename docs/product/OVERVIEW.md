@@ -1,14 +1,16 @@
 # Product overview
 
-Product reference for MathHero 1.2.
+Product reference for MathHero 1.3.0.
 
 MathHero helps children recall multiplication facts for factors 1–12 and
-practice addition and subtraction with two three-digit numbers. The child
-chooses a module from the illustrated home. Column exercises support familiar
-paper notation with optional carry ones and borrow dots.
+practice addition and subtraction with two three-digit numbers or exact long
+division of a three-digit number by a digit from 1 to 9. Home has two cards.
+Multiplication tables opens table practice. The notebook opens a chooser
+for addition, subtraction and division. Notebook exercises support familiar
+paper notation and optional marks.
 
 Parent mode offers multiplication diagnosis, targeted practice, achievements
-and a progress map. Separate addition and subtraction reports show first-check
+and a progress map. Separate addition, subtraction and division reports show first-check
 accuracy, independent solutions, recent errors, practice after a gap and
 comparable active times.
 
@@ -19,4 +21,6 @@ container. After the app prepares its offline files, practice and review can
 continue without a connection.
 
 See [audience and positioning](POSITIONING.md), [implemented features](FEATURES.md),
-[scope and future ideas](ROADMAP.md) and the [column arithmetic requirements](REQUIREMENTS-COLUMN-ARITHMETIC.md).
+[scope and future ideas](ROADMAP.md),
+[addition and subtraction requirements](REQUIREMENTS-COLUMN-ARITHMETIC.md) and
+[long division requirements](REQUIREMENTS-LONG-DIVISION.md).

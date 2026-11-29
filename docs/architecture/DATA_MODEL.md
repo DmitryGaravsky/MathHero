@@ -1,11 +1,11 @@
 # Data model
 
-Schema reference for MathHero 1.2.
+Schema reference for MathHero 1.3.0.
 
-IndexedDB schema v5 keeps the eight published v4 stores and adds six for
-column practice. The first seven v4 stores are portable across the three backup
-formats. One multiplication attempt references a session and records both the
-directed fact ID and the canonical pair ID.
+Dexie schema 6 (native IndexedDB version 60) adds six division stores to the
+fourteen stores from schema 5. The seven portable multiplication stores
+appear in every backup format. One multiplication attempt references a
+session and records both the directed fact ID and the canonical pair ID.
 
 | Store | Key and contents |
 | --- | --- |
@@ -42,7 +42,24 @@ from that pair's history. Pair drilldown replays its attempts on demand.
 | `columnSeen` | Operation. Packed canonical pair index for exercises already issued, including skipped or abandoned examples. |
 | `columnState` | `state` singleton. Stores the local generation, last committed sequence and effective time watermark. |
 
-The v3 envelope carries canonical column sessions, attempts, progress and
-journal. The session wrapper, seen index and state are device-local. Full
-restore rebuilds the pair bitmaps and cursor and assigns a new generation. See the
+The v3 and v4 envelopes carry canonical column sessions, attempts, progress
+and journal. The session wrapper, seen index and state are device-local.
+Restore within that scope rebuilds the pair bitmaps and cursor and assigns a
+new generation. See the
 [column engine and storage contract](COLUMN-ARITHMETIC.md).
+
+## Long division stores
+
+| Store | Key and contents |
+| --- | --- |
+| `divisionSessions` | Session ID with a unique sparse marker for the sole open session and an index on start sequence. The device-local wrapper holds owner and revision. |
+| `divisionChecks` | Stable check ID with session ID and sequence indexes. Holds submitted entries, the first mismatch, eligibility and timing. |
+| `divisionProgress` | Feature key. Tracks first results, independent support and current retained review. |
+| `divisionJournal` | Contiguous sequence with a session ID index. Replays selection, checks, help, retries, bring-down and end states. |
+| `divisionSeen` | Singleton packed bitset of issued operand pairs. |
+| `divisionState` | Singleton generation and journal cursor. |
+
+The v4 envelope carries canonical division sessions, checks, progress and
+journal. Restore rebuilds the local wrapper, cursor and seen index with a
+new division generation. Legacy formats preserve all six division stores.
+See the [long division contract](LONG-DIVISION.md).
