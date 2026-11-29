@@ -1,6 +1,6 @@
 # Engine boundaries and policy compatibility
 
-Engine reference for MathHero 1.2.
+Engine reference for MathHero 1.3.0.
 
 - `core` defines the multiplication exercise contract and reusable clock and
   random-source contracts.
@@ -13,6 +13,9 @@ Engine reference for MathHero 1.2.
   mastery, pair evidence, analytics and deterministic reward replay.
 - `column` defines its own addition and subtraction exercises, entry state,
   regrouping steps, selection, evidence and deterministic journal replay.
+- `division` defines the exact operand catalogue, starting-block logic,
+  subtraction rows, explicit bring-down, four-example selection, feature
+  evidence and deterministic replay for division.
 
 The engine depends on data passed into it. Keep React, the DOM, Dexie and
 browser storage outside this boundary. Inject clocks and random sources to make
@@ -29,6 +32,8 @@ The additional parent evidence can be derived from old records.
 
 A future policy change needs an explicit registered version, compatibility
 tests for historical sessions and backups, and a decision about mixed replay.
-Preserve fact IDs and canonical identities. Column arithmetic stores policy
-version 1 with its own exercise IDs and journal. Its [contract](COLUMN-ARITHMETIC.md)
-describes which parameters and transitions future versions must replay.
+Preserve fact IDs and canonical identities. Column addition/subtraction and
+long division each register policy version 1 with separate exercise
+identities and journals. Their contracts describe which transitions and
+parameters future versions must replay.
+[Addition and subtraction](COLUMN-ARITHMETIC.md) · [Long division](LONG-DIVISION.md)

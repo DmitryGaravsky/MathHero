@@ -1,6 +1,6 @@
 # Adaptive and targeted practice
 
-Multiplication selection reference for MathHero 1.2.
+Multiplication selection reference for MathHero 1.3.0.
 
 A standard session contains 24 questions. The first four are the warm-up and
 the last four are the challenge. General weak practice favors incorrect and

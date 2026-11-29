@@ -1,8 +1,9 @@
 # Column arithmetic engine and storage contract
 
-MathHero 1.2 uses `src/engine/column/` for the pure engine and replay. This
-reference also describes the repository, child practice and parent reporting
-that implement the [approved requirements](../product/REQUIREMENTS-COLUMN-ARITHMETIC.md).
+MathHero uses `src/engine/column/` for the pure addition and subtraction
+engine and replay. This reference also describes the repository, child
+practice and parent reporting that implement the
+[approved requirements](../product/REQUIREMENTS-COLUMN-ARITHMETIC.md).
 
 ## Arithmetic and entry
 
@@ -205,10 +206,11 @@ consistency, with the same trust limits as other user-editable local backups.
 ## Child routes and activity
 
 The Home cards lead to the existing `#training` route and to `#columns`.
-The operation buttons navigate to `#column-addition` and `#column-subtraction`
+The addition and subtraction buttons navigate to `#column-addition` and `#column-subtraction`
 with a one-use entry intent held in memory. A URL, reload or return from
 parent mode reads the saved state. It takes a deliberate action to claim
-the operation. The parent gate remembers the precise child route.
+the operation. The parent gate remembers the precise child route. Division
+uses its own controller and route from the [same chooser](LONG-DIVISION.md#child-practice).
 
 The app retains one `ColumnController` per operation across route and mode
 changes. Each controller keeps its optimistic input separate from the
@@ -263,12 +265,11 @@ Neither report writes records nor claims a practice session.
 
 ## Backup and compatibility
 
-The v3 portable JSON envelope includes column snapshots, attempts, journal
-and progress alongside multiplication and common preferences. Full import
-validates both modules, then replaces both scopes in a single transaction and
-rotates the column generation. The column cursor and seen pairs are rebuilt
-from replay. V1/v2 imports preserve column history and drafts while replacing
-multiplication and common preferences. The restore confirmation states the
-scope for the selected file. The PIN verifier stays on the destination device
-for all three formats. The [storage reference](STORAGE.md) describes the additive
-native migration.
+The v3 and v4 portable envelopes include column snapshots, attempts, journal
+and progress. Restore validates every included domain before replacing the
+scope atomically. When the scope includes addition and subtraction, restore
+rotates the column generation and rebuilds the column cursor and seen pairs.
+V3 preserves division data and ownership. V1/v2 preserve both arithmetic
+domains while replacing multiplication and preferences. The selected file's
+scope appears in the restore confirmation. The PIN verifier stays on the
+destination device. See the [storage reference](STORAGE.md).

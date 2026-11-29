@@ -1,29 +1,39 @@
 # Build and release
 
-Release instructions for MathHero 1.2.
+Release instructions for MathHero 1.3.0.
 
 1. Prepare the version in `package.json` and the root metadata in
    `package-lock.json`. Run the [verification suites](TESTING.md). Inspect
    the generated distribution and record the HTML application version,
    bundled assets, compressed size and service-worker revision.
 2. Review the stage results and release criteria in the
-   [column arithmetic delivery record](../DELIVERY-COLUMN-ARITHMETIC.md). Keep
-   stage PRs on `release/column-arithmetic` until the coordinator accepts the
-   complete release.
-3. Merge an accepted release to `main`. GitHub Actions verifies on Ubuntu 24.04
+   [long division delivery record](../DELIVERY-LONG-DIVISION.md). Keep
+   stage PRs on `codex/release-1.3` until the coordinator accepts the
+   complete release. Prepare the README, current guides and
+   [release notes](../../CHANGELOG.md) in the release PR against the exact
+   version, package contents and verified behavior. Date candidate evidence
+   and identify what was tested. Use
+   [GitHub Releases](https://github.com/DmitryGaravsky/MathHero/releases) and
+   [deployment CI](https://github.com/DmitryGaravsky/MathHero/actions/workflows/deploy.yml)
+   for live distribution status. Mechanical publication requires no change to
+   that wording.
+3. Merge the accepted release to `main`. GitHub Actions verifies on Ubuntu 24.04
    with Node 24.22.1. The deployment job depends on verification. The workflow
-   uploads an artifact only for an eligible `main` run. Set GitHub Pages to
-   use GitHub Actions and HTTPS.
-4. Confirm the live HTTPS app and worker under the case-sensitive
-   `/MathHero/` base after deployment. Compare the live worker and precached
-   assets against the candidate build. Exercise offline resume in fresh test
-   profiles, including multiplication and both marked column drafts. Record
-   the actual CI, Pages and browser results in the delivery record. Collect
-   [1.2 physical-device acceptance](../DEVICE-ACCEPTANCE-1.2.md) separately.
-5. Update [release notes](../../CHANGELOG.md) with user-visible changes,
-   compatibility and update instructions. Publish a GitHub Release tagged at
-   the verified application commit, linking the current guides and acceptance
-   evidence. Keep physical-device results distinct from automated verification.
+   uploads an artifact only for an eligible `main` run. GitHub Pages uses the
+   Actions artifact and HTTPS.
+4. If a protected environment or any manual release or package publication
+   gate pauses the workflow, give the user the linked run's review URL and
+   wait. Only the human user may approve it. An agent must never submit that
+   review by any means or bypass the gate. Resume monitoring and artifact
+   verification after the human approval.
+5. Confirm the live HTTPS app and worker under the case-sensitive
+   `/MathHero/` base. Compare the worker and each precached response against
+   the verified build. Exercise offline resume in fresh test profiles,
+   including division and the existing operations. Publish the GitHub Release
+   tagged at the verified application commit using the prepared notes. Attach
+   independently verified hosted and offline results to the GitHub Release
+   or its linked CI run. Record the user's
+   [iPhone and iPad results](../DEVICE-ACCEPTANCE-1.3.md) separately.
 
 The build allowlist permits only the app shell, bundled JS/CSS, web manifest,
 icons and worker. The documentation, original source attachment, screenshots,
@@ -39,5 +49,6 @@ worker update. See [user update instructions](../user/SETTINGS.md#apply-an-updat
 After updating the icon artwork, run `npm run icons:generate` with Chromium
 installed. Rebuild to check the manifest and icon dimensions.
 
-The [MVP](../DELIVERY.md) and [1.1](../DELIVERY-1.1.md) records preserve the
-published baseline commits and earlier release evidence.
+The [MVP](../DELIVERY.md), [1.1](../DELIVERY-1.1.md) and
+[1.2](../DELIVERY-COLUMN-ARITHMETIC.md) records preserve earlier publication
+and acceptance evidence.

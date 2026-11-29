@@ -1,7 +1,8 @@
 # Learning model
 
 Status — active description of the multiplication learning model. See the
-[column arithmetic guide](COLUMN_ARITHMETIC.md) for addition and subtraction.
+[column arithmetic guide](COLUMN_ARITHMETIC.md) for addition and subtraction
+and the [long division guide](LONG_DIVISION.md) for division.
 
 The catalog covers 144 directed facts for factors 1–12. For example, 7 × 8
 and 8 × 7 have separate answer histories and share one canonical pair. There

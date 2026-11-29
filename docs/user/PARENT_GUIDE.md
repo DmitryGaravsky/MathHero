@@ -42,7 +42,7 @@ test examples, not a child's records.
 
 </details>
 
-## Column arithmetic
+## Column addition and subtraction
 
 Choose Addition or Subtraction. The report shows evidence and history for the
 selected operation. The first-check percentage uses the number of examples
@@ -69,3 +69,29 @@ and results are test examples.
 <img src="../assets/column-parent-summary-light.png" alt="Addition report with first-check accuracy, independent solutions, help and session counts" width="760">
 
 <img src="../assets/column-parent-history-dark.png" alt="Expanded addition history with answer checks, an unfinished example, help exposure and active time" width="760">
+
+## Long division
+
+Open **Column arithmetic → Division**. The division report counts each example
+once. A first failed step check establishes a first-check miss. An exercise
+with every step correct on the first check becomes a first-check success when
+it is solved. An example with only some steps passed has a pending first
+result. Open, skipped and ended-early examples are identified in the report.
+
+Solving every step on the first check without opening help earns independent
+credit. A solution after a failed check counts as corrected. Help counts
+any exercise where the child opened an explanation, so it can overlap with
+first-check successes and corrections.
+
+Expand a feature to see recent first-check results, observed fields to
+revisit and current review evidence. One- and two-digit starts partition the
+examples. Intermediate remainders and quotient-zero features can overlap.
+Active time compares similar independent completions. Expand a session to
+see entered values, step checks, hint opens, retries, brought-down digits and
+unfinished work. See the [long division learning guide](../pedagogy/LONG_DIVISION.md).
+
+The examples below use synthetic history with dated checks and a correction.
+
+<img src="../assets/division-parent-summary-light.png" alt="Light Spanish division report with first-check accuracy, independence, corrections, help and unfinished counts" width="760">
+
+<img src="../assets/division-parent-history-dark.png" alt="Dark Russian division history with a product mismatch, opened help and corrected checks" width="760">

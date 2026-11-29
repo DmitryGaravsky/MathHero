@@ -30,8 +30,8 @@ saved practice remain available. The PIN confirms a local mode switch.
    the standalone app. Check offline readiness in the specific browser or
    Home Screen window you will use.
 
-Both practice modules, results, language changes and backup tools are available offline
-after setup. If the Home Screen app and Safari show different histories,
+Every practice operation, results, language changes and backup tools are
+available offline after setup. If the Home Screen app and Safari show different histories,
 [transfer a backup](DATA_AND_BACKUP.md) between them.
 
 ## Apply an update
@@ -54,14 +54,15 @@ the MathHero website; there is no App Store update to install.
    the Home Screen is not the same as closing the app. See
    [Apple's illustrated instructions](https://support.apple.com/en-us/109359).
 5. Reopen MathHero from the same icon and explicitly resume saved practice.
-   For the 1.2 update, the illustrated home now includes Column arithmetic.
+   In 1.3.0, the notebook card opens the Addition, Subtraction and Division
+   chooser. Open Division from that chooser to start a session.
 
 The update keeps saved progress, preferences and the local PIN. You do not
 need to remove and re-add the icon. Do not delete the app or clear Safari
 website data as an update step: local learning history can be lost. Use
 [Export](DATA_AND_BACKUP.md) to keep a copy outside the app.
 
-### If the new module does not appear
+### If Division does not appear
 
 Check that the device is online. Save practice, close all MathHero windows
 and reopen from the same icon while online, then check the update status again.

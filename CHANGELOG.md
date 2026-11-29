@@ -1,7 +1,39 @@
 # Release notes
 
-User-facing changes in published MathHero releases. Implementation reviews,
-test runs and stage history remain in the linked delivery records.
+User-facing changes by version. See
+[GitHub Releases](https://github.com/DmitryGaravsky/MathHero/releases) and
+[deployment CI](https://github.com/DmitryGaravsky/MathHero/actions/workflows/deploy.yml)
+for distribution status.
+
+## 1.3.0
+
+### Long division
+
+- Open the notebook card and choose Division for four exact examples per
+  session. Divide a three-digit number by a single digit from 1 to 9. The
+  first exercise opens for independent work.
+- Start with the leftmost digit. Tap the second digit when you need a
+  two-digit starting block. Enter the quotient digit, product and remainder
+  before checking each step. Tap the next dividend digit yourself to bring
+  it down. Write internal and final quotient zeros explicitly.
+- The working-column band, first-block bracket and optional working marks
+  preserve independent credit. A failed check keeps the entries and points
+  to the first item to revisit. Choose Correct or open help for that step.
+- Pause or save and exit to resume the same rows and entries offline.
+  Division has its own parent report for first-check accuracy, independent
+  solutions, corrections, help, unfinished examples, active time and history.
+
+### Update and backup
+
+Updates preserve multiplication, addition and subtraction history and drafts,
+preferences and the local parent PIN. Version 4 backups cover every operation
+and shared preferences. Restoring v3 preserves all division data. Restoring
+v1 or v2 preserves all three notebook operations. The destination PIN stays
+local. See [backup and restore](docs/user/DATA_AND_BACKUP.md).
+
+Follow the [Home Screen update instructions](docs/user/SETTINGS.md#apply-an-update).
+The [delivery record](docs/DELIVERY-LONG-DIVISION.md) records acceptance evidence.
+[Physical-device results](docs/DEVICE-ACCEPTANCE-1.3.md) have their own record.
 
 ## 1.2.0 — 2026-11-17
 

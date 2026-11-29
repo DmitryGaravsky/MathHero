@@ -1,6 +1,6 @@
-# Column arithmetic practice and evidence
+# Column addition and subtraction practice and evidence
 
-Column sessions use two three-digit operands. The six-example pilot covers
+Addition and subtraction sessions use two three-digit operands. The six-example pilot covers
 four addition groups (no carry, one carry, multiple carries below thousands
 and a carry into thousands) and five subtraction groups (no borrow, one
 borrow, multiple borrows, a borrow through zero and a zero result). The

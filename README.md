@@ -1,18 +1,20 @@
 # MathHero
 
-Offline-first math practice for kids: multiplication tables and three-digit
-addition and subtraction in columns. Short adaptive sessions, optional working
-notes and separate parent reports help families follow practice over time.
+MathHero 1.3.0 offers offline practice for multiplication tables, three-digit
+column addition and subtraction, and exact long division. Short adaptive
+sessions, optional working notes and separate parent reports help families
+follow practice over time.
 
 **[Open MathHero](https://dmitrygaravsky.github.io/MathHero/)** ·
-[What's new in 1.2](CHANGELOG.md#120--2026-11-17) ·
+[What's new in 1.3](CHANGELOG.md#130) ·
 [Install or update on iPhone](docs/user/SETTINGS.md#install-and-practice-offline)
 
 ## Start practicing
 
 1. Open the app online. No account or setup questionnaire is required.
-2. Choose **Multiplication tables**, then Start; or **Column arithmetic**,
-   then Addition or Subtraction. Each operation resumes its own saved practice.
+2. Choose the **Multiplication tables** card and select Start or Resume, or
+   choose the **Column arithmetic** notebook card and select Addition,
+   Subtraction or Division. Each operation has its own saved practice.
 3. Use the on-screen keypad. Pause or Save and exit to continue later.
 
 The interface is available in Spanish and Russian, with system, light and
@@ -25,34 +27,38 @@ Parent mode uses the default local PIN **1234**. History stays on the device;
 there are no accounts, child identifiers, telemetry or cloud synchronization.
 Use [JSON backups](docs/user/DATA_AND_BACKUP.md) to keep or transfer history.
 
-## Two practice modules
+## Practice at a glance
 
-| | Multiplication tables | Column arithmetic |
+| Practice | Regular session | How the child works |
 | --- | --- | --- |
-| Exercises | Factors 1–12 | Two three-digit operands; addition and nonnegative subtraction |
-| Regular session | 24 questions | 6 examples per operation |
-| Answer entry | One product field | Digits from units leftward, with optional carry ones and borrow dots |
-| Parent view | Diagnosis, 12 × 12 map, accuracy, fluency and recall | Separate addition/subtraction reports, first-check accuracy, independence, help and history |
-| Progress | Multiplication mastery, stars and achievements | Skill evidence and reviews after a gap; separate from multiplication rewards |
+| Multiplication tables | 24 questions with factors 1–12 | One product per question |
+| Column addition or subtraction | 6 examples per operation with two three-digit operands | Answer digits from units leftward, with optional carry ones or borrow dots |
+| Long division | 4 exact examples with a three-digit dividend and a divisor from 1 to 9 | Selects the starting block, enters each quotient digit, product and remainder, and taps the next digit to bring it down |
 
-Both modules give feedback, revisit difficulties, save unfinished practice
-and work offline after setup. Read the [multiplication learning model](docs/pedagogy/LEARNING_MODEL.md)
-or the [column arithmetic learning model](docs/pedagogy/COLUMN_ARITHMETIC.md).
+All operations give feedback, revisit difficulties, save unfinished practice
+and work offline after setup. Parents can review multiplication mastery,
+fluency and recall, or open an operation report for first-check accuracy,
+independence, corrections, help and history. See the learning guides for
+[multiplication](docs/pedagogy/LEARNING_MODEL.md),
+[addition and subtraction](docs/pedagogy/COLUMN_ARITHMETIC.md) and
+[long division](docs/pedagogy/LONG_DIVISION.md).
 
-| Multiplication · dark, Spanish | Column addition · light, Spanish |
+| Multiplication · dark, Spanish | Long division · light, Spanish |
 | --- | --- |
-| <img src="docs/assets/child-practice-dark.png" alt="Multiplication question with a numeric keypad" width="290"> | <img src="docs/assets/column-addition-light.png" alt="586 plus 647 with carry ones, 233 entered and the thousands place selected" width="290"> |
+| <img src="docs/assets/child-practice-dark.png" alt="Multiplication question with a numeric keypad" width="290"> | <img src="docs/assets/division-first-block-light.png" alt="156 divided by 3 with 15 bracketed and the first subtraction checked" width="290"> |
 
 See more examples in the [child guide](docs/user/CHILD_GUIDE.md) and
 [parent guide](docs/user/PARENT_GUIDE.md).
 
 ## Documentation and release status
 
-Version 1.2.0 is published and acceptance is complete. Automated and live
-offline checks passed; the user confirmed successful operation of the new
-module on [iPhone and iPad](docs/DEVICE-ACCEPTANCE-1.2.md) on 17 November 2026.
+Check [GitHub Releases](https://github.com/DmitryGaravsky/MathHero/releases)
+and [deployment CI](https://github.com/DmitryGaravsky/MathHero/actions/workflows/deploy.yml)
+for live distribution status. See the [1.3 delivery record](docs/DELIVERY-LONG-DIVISION.md)
+for verification and the [1.3 physical-device record](docs/DEVICE-ACCEPTANCE-1.3.md)
+for iPhone and iPad results.
 
-- [Release notes](CHANGELOG.md) · [Delivery evidence](docs/DELIVERY-COLUMN-ARITHMETIC.md)
+- [Release notes](CHANGELOG.md) · [1.2 sign-off, 17 November 2026](docs/DEVICE-ACCEPTANCE-1.2.md) · [1.1 sign-off, 16 November 2026](docs/DEVICE-ACCEPTANCE.md)
 - [Child guide](docs/user/CHILD_GUIDE.md) · [Parent guide](docs/user/PARENT_GUIDE.md) · [Settings and offline use](docs/user/SETTINGS.md)
 - [Documentation index](docs/README.md) · [Architecture](docs/architecture/OVERVIEW.md) · [Testing](docs/development/TESTING.md)
 

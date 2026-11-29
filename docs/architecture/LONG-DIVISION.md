@@ -1,6 +1,6 @@
 # Long division engine and storage contract
 
-The MathHero 1.3 candidate has a pure TypeScript division engine under
+MathHero 1.3.0 uses a pure TypeScript division engine under
 `src/engine/division/`. The [product requirements](../product/REQUIREMENTS-LONG-DIVISION.md)
 define the scope. Session schema 1 and selection policy 1 are versioned separately
 from column addition and subtraction and from multiplication.
