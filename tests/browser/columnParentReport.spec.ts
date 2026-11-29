@@ -5,7 +5,7 @@ import { columnProofBackup, mixedColumnReportBackup, reportDate, reportHour } fr
 import { measureContrast } from "../support/contrast";
 import { nativeSnapshot, rows } from "../support/nativeSnapshot";
 import { goParent, openParent } from "../support/parentMode";
-import type { FullBackup } from "../../src/database/backup";
+import type { ColumnBackup } from "../../src/database/backup";
 import type { ColumnSessionRow } from "../../src/database/db";
 
 const additionHash = "#parent/column-addition-report";
@@ -13,13 +13,13 @@ const subtractionHash = "#parent/column-subtraction-report";
 const heading = (locale: typeof es, operation: "addition" | "subtraction") =>
   locale.columnReportHeading.replace("{operation}", operation === "addition" ? locale.columnAddition : locale.columnSubtraction);
 
-async function importReport(page: Page, backup: FullBackup) {
+async function importReport(page: Page, backup: ColumnBackup) {
   await page.goto("./");
   await openParent(page, "settings");
   await restoreReport(page, backup, es);
 }
 
-async function restoreReport(page: Page, backup: FullBackup, locale: typeof es) {
+async function restoreReport(page: Page, backup: ColumnBackup, locale: typeof es) {
   await page.locator('input[type="file"]').setInputFiles({
     name: "column-report-example.json", mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(backup)),

@@ -7,7 +7,7 @@ import type { LearningSession, Session } from "../../src/engine/learning/session
 import type { PairProgress } from "../../src/engine/learning/progress";
 import type { Reward } from "../../src/engine/learning/rewards";
 import type { Backup } from "../../src/database/backup";
-import { expectEmptyColumnStores } from "./columnStores";
+import { expectEmptyColumnAndDivisionStores } from "./databaseStores";
 
 const origin = "http://127.0.0.1:4175";
 const provenance = {
@@ -65,7 +65,7 @@ type NativeSnapshot = Awaited<ReturnType<typeof nativeSnapshot>>;
 
 function expectAdditiveUpgrade(old: NativeSnapshot, upgraded: NativeSnapshot) {
   expect(old.version).toBe(30);
-  const previousStores = expectEmptyColumnStores(upgraded);
+  const previousStores = expectEmptyColumnAndDivisionStores(upgraded);
   // Store metadata includes native key paths and indexes in both engines.
   expect(previousStores.filter(({ name }) => name !== "parentGate")).toEqual(old.stores);
   expect(previousStores.find(({ name }) => name === "parentGate"))
@@ -78,6 +78,7 @@ function businessTables(backup: Backup) {
     sessions: backup.tables.sessions.map((session) => ({ ...session, owner: null })),
     settings: backup.tables.settings.map(({ id, value }) => ({ id, value: { ...value, theme: "system" } })),
     columnSessions: [], columnAttempts: [], columnProgress: [], columnJournal: [],
+    divisionSessions: [], divisionChecks: [], divisionProgress: [], divisionJournal: [],
   };
 }
 
@@ -185,8 +186,8 @@ test.describe("native IndexedDB upgrade", () => {
     await expect(page.getByRole("combobox", { name: "Objetivo diario" })).toHaveValue("5");
     await expect(page.getByRole("combobox", { name: "Tema" })).toHaveValue("system");
     await expect(page.getByRole("switch", { name: "Animaciones" })).toHaveAttribute("aria-checked", "false");
-    const reexported = await exportFile(page, info, "candidate-v3.json");
-    expect(reexported.backup).toMatchObject({ version: 3, databaseVersion: 5 });
+    const reexported = await exportFile(page, info, "candidate-v4.json");
+    expect(reexported.backup).toMatchObject({ version: 4, databaseVersion: 6 });
     expect(reexported.backup.tables).toEqual(businessTables(backup));
     await goParent(page, "training");
     await page.getByRole("button", { name: "Continuar práctica" }).click();
@@ -219,7 +220,7 @@ test.describe("native IndexedDB upgrade", () => {
       const expectedSessions = backup.tables.sessions.map((session) => ({ ...session, owner: null }));
       expect(rows<Session>(after, "sessions")).toEqual(expectedSessions);
       expect(rows<Attempt>(after, "attempts")).toEqual(attempts);
-      const roundTrip = await exportFile(restored, info, "restored-v3.json");
+      const roundTrip = await exportFile(restored, info, "restored-v4.json");
       expect(roundTrip.backup.tables).toEqual(businessTables(backup));
       await restored.reload();
       await openParent(restored, undefined, "4321");

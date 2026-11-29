@@ -3,7 +3,9 @@
 Implemented and verified locally on 29 November 2026 (Europe/Paris), on the
 `codex/division-01-engine` checkout. The coordinator reviewed the arithmetic,
 entry, evidence and replay contracts and accepted the local implementation on
-29 November 2026. Stage PR CI remains the integration gate.
+29 November 2026. [PR #14](https://github.com/DmitryGaravsky/MathHero/pull/14)
+passed [full CI](https://github.com/DmitryGaravsky/MathHero/actions/runs/46255249710)
+and was merged into the integration branch before stage 2 began.
 
 ## Changed files
 

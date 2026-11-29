@@ -5,6 +5,7 @@ Prepared on 29 November 2026 from design chat `01a226e2-a181-79a2-bab6-57be91231
 ## User decisions
 
 - On 29 November 2026 the user approved a soft highlight for the current working column, enabled by default in MathHero 1.3 long division. The band runs from the active dividend place down to the current working row. The input field retains its own outline. The band follows the child's selection or bring-down, clears when the example is solved, and preserves eligibility for independent credit.
+- On 29 November 2026 the user approved a thin bracket beneath the first two dividend digits when the child selects them together for the first step. Show it only after the child adds the second digit. Keep the working-column band one column wide at that second digit. Keep the bracket through the first subtraction and its check, then clear it when the child brings down the next digit. The bracket reflects the child's selection and preserves independent credit.
 
 - Practice three-digit dividends divided by a single nonzero digit. Use the school corner layout shown in the discussion, with the dividend on the left, divisor at upper right and quotient immediately below the divisor.
 - The child knows the algorithm and writes the intermediate calculations at school. Open directly on an independent exercise.
@@ -28,7 +29,7 @@ Prepared on 29 November 2026 from design chat `01a226e2-a181-79a2-bab6-57be91231
 | --- | --- |
 | Working column in 816 ÷ 4 | With default settings, bringing down 1 highlights the tens column and leaves the tens cell of the quotient empty for the child's entry. Checking that step keeps the band on tens until the child brings down 6. The band then follows the units column while the full 16 stays legible. The completed example shows 204 with the band cleared. Verify in both light and dark themes and confirm that these actions record no hint. |
 | 648 ÷ 3 | Enter quotient digits 2, 1, 6. After subtracting 3 from 4, bring down 8 next to the remaining 1 to obtain 18. |
-| 156 ÷ 3 | The first digit 1 is too small. Include 5 to start with 15. Enter 5 and 2 in the quotient to obtain 52. |
+| 156 ÷ 3 | Start with 1 selected and the first quotient cell empty. Selecting 5 draws a thin bracket under 15 and moves the band to tens. The child enters 5, subtracts 15 and writes 0 under the 5. After the check the bracket still spans 15. Bringing down 6 clears the bracket and moves the band to units. The child enters 2 and finishes with 52. Verify that the bracket is absent before selection, is legible in both themes, and records no hint. |
 | 816 ÷ 4 | Start with 8. Enter quotient digit 2, subtract 8 and write 0. Bring down 1, leave the tens cell empty until the child enters 0, subtract 0 and write 1. Bring down 6 beside that 1 to make 16. Enter 4, subtract 16, write 0 and finish with 204. |
 | 840 ÷ 4 | After quotient digits 2 and 1, bring down the last 0. Require a final quotient digit 0, accept 210 and preserve all three places on resume. |
 | 100 ÷ 4 | Start with 10. Enter 2, subtract 8 and write 2. Bring down the final zero to make 20. If the last step contains 6, 20, 0, mark the quotient field on check. Correcting only 6 to 5 and checking again finishes at 25. |

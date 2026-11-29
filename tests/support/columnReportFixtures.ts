@@ -1,4 +1,4 @@
-import type { FullBackup } from "../../src/database/backup";
+import type { ColumnBackup } from "../../src/database/backup";
 import { columnWork, type ColumnOperation, type ColumnSkill } from "../../src/engine/column/arithmetic";
 import { columnInput, type ColumnInput } from "../../src/engine/column/draft";
 import { replayColumnJournal } from "../../src/engine/column/replay";
@@ -60,7 +60,7 @@ class ReportPractice {
     const sessions = [{ ...session, phase: "completed", endReason: "early", completedAt: clock.now() }] as const;
     const journal = [{ id: attempt.id, sequence: 1 }];
     const learning = replayLearning([...sessions], [attempt], journal);
-    const table: FullBackup = {
+    const table: ColumnBackup = {
       format: "math-hero-backup", version: 3, databaseVersion: 5, exportedAt: reportDate + 14 * day,
       tables: {
         sessions: [...sessions], attempts: [attempt], settings: [], journal,
