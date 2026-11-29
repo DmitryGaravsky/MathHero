@@ -2,6 +2,27 @@
 
 Status: active engineering and coordination instructions.
 
+## Active development: MathHero 1.3 long division
+
+The user authorized implementation on 29 November 2026 after the design chat.
+Read `docs/product/REQUIREMENTS-LONG-DIVISION.md` and
+`docs/DELIVERY-LONG-DIVISION.md`. Use five sequential Sol stage chats in this
+shared checkout. The coordinator owns branches, commits, PRs and acceptance;
+workers must not create chats or agents or perform Git mutations.
+Keep the complete release on `codex/release-1.3` until coordinator acceptance.
+Preserve all existing behavior and stored data. Division is a separate engine
+and evidence domain, reached from the existing column arithmetic chooser.
+
+Prepare release documentation in the release PR against the exact version,
+contents and verified behavior. Mechanical publication must require no later
+wording/status edit. Link releases and CI for live distribution status. Date
+historical evidence and distinguish tested candidates from published artifacts.
+Claim hosted checks only after independent verification.
+
+Only the human may approve a protected environment or manual publication gate.
+Send its review URL and wait; never approve on their behalf or bypass the gate.
+After their approval, resume monitoring and artifact verification.
+
 ## Current release: MathHero 1.2
 
 The user approved column arithmetic in the design chat on 16 November 2026.
