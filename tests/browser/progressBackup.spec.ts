@@ -1,10 +1,12 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
-import type { FullBackup, LegacyBackup } from "../../src/database/backup";
+import type { ColumnBackup, FullBackup, LegacyBackup } from "../../src/database/backup";
 import { columnWork } from "../../src/engine/column/arithmetic";
 import { replayColumnJournal } from "../../src/engine/column/replay";
 import type { ColumnJournalEntry } from "../../src/engine/column/session";
 import { goParent, openParent } from "../support/parentMode";
+import { divisionWithTwoChecks } from "../support/divisionFixtures";
+import { nativeSnapshot } from "../support/nativeSnapshot";
 
 async function answer(page: Page) {
   await expect(page.getByRole("textbox")).toBeEnabled();
@@ -143,9 +145,13 @@ test("downloads all data, rejects corruption, cancels unchanged and restores res
       "columnAttempts",
       "columnProgress",
       "columnJournal",
+      "divisionSessions",
+      "divisionChecks",
+      "divisionProgress",
+      "divisionJournal",
     ].sort(),
   );
-  expect(backup).toMatchObject({ version: 3, databaseVersion: 5 });
+  expect(backup).toMatchObject({ version: 4, databaseVersion: 6 });
   expect(backup.tables.sessions[0].draft).toBe("42");
   expect(backup.tables.attempts).toHaveLength(1);
   await page
@@ -213,7 +219,7 @@ test("downloads all data, rejects corruption, cancels unchanged and restores res
   expect((await snapshot(page)).rewards).toHaveLength(2);
 });
 
-test("previews both restore scopes and preserves column sessions through the legacy backup UI", async ({ page }, info) => {
+test("previews three restore scopes and preserves arithmetic data outside each legacy scope", async ({ page }, info) => {
   const at = Date.UTC(2026, 9, 1, 12);
   const journal: ColumnJournalEntry[] = [
     { sequence: 1, type: "start", sessionId: "add", at, operation: "addition", policyVersion: 1, seed: 42, timeZone: "Europe/Paris" },
@@ -236,7 +242,9 @@ test("previews both restore scopes and preserves column sessions through the leg
     columnProgress: [...replay.progress.addition.values(), ...replay.progress.subtraction.values()],
     columnJournal: journal,
   };
-  const full: FullBackup = { ...legacy, version: 3, databaseVersion: 5, tables: { ...legacy.tables, ...columns } };
+  const column: ColumnBackup = { ...legacy, version: 3, databaseVersion: 5, tables: { ...legacy.tables, ...columns } };
+  const division = divisionWithTwoChecks(at);
+  const full: FullBackup = { ...column, version: 4, databaseVersion: 6, tables: { ...column.tables, ...division } };
   await page.goto("./#parent/settings");
   await openParent(page);
   const choose = (backup: unknown) => page.locator('input[type="file"]').setInputFiles({
@@ -244,10 +252,20 @@ test("previews both restore scopes and preserves column sessions through the leg
   });
   await choose(full);
   const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("Se sustituirán los datos de multiplicación y de cálculo en columna");
+  await expect(dialog).toContainText("Se sustituirán los datos de multiplicación, suma y resta en columna y división larga");
   await expect(dialog).toContainText("Cálculo en columna · Respuestas (1) · Sesiones (2)");
+  await expect(dialog).toContainText("División larga · Ejercicios (1) · Comprobaciones de pasos (2) · Sesiones (1)");
   await dialog.getByRole("button", { name: "Reemplazar y restaurar" }).click();
   await expect(page.getByRole("status")).toContainText("Copia restaurada");
+  const divisionRows = async () => (await nativeSnapshot(page)).stores.filter(({ name }) => name.startsWith("division"));
+  const before = await divisionRows();
+  await choose(column);
+  await expect(dialog).toContainText("Se conservarán el historial y la sesión sin terminar de división larga");
+  await expect(dialog).toContainText("Cálculo en columna · Respuestas (1) · Sesiones (2)");
+  await expect(dialog).not.toContainText("Comprobaciones de pasos");
+  await dialog.getByRole("button", { name: "Reemplazar y restaurar" }).click();
+  await expect(page.getByRole("status")).toContainText("Copia restaurada");
+  expect(await divisionRows()).toEqual(before);
 
   await choose(legacy);
   await expect(dialog).toContainText("Se conservarán el historial y las sesiones sin terminar de cálculo en columna");
@@ -257,14 +275,15 @@ test("previews both restore scopes and preserves column sessions through the leg
 
   await page.getByRole("button", { name: "Русский", exact: true }).first().click();
   await choose({ ...legacy, version: 1, databaseVersion: 3 });
-  await expect(dialog).toContainText("История и незавершённые занятия по вычислениям столбиком, а также твой PIN сохранятся.");
+  await expect(dialog).toContainText("История и незавершённые занятия по вычислениям столбиком и делению уголком, а также твой PIN сохранятся.");
   await dialog.getByRole("button", { name: "Отмена" }).click();
   await expect(dialog).not.toBeVisible();
   const downloading = page.waitForEvent("download");
   await page.getByRole("button", { name: "Скачать копию" }).click();
-  const path = info.outputPath("column-v3.json");
+  const path = info.outputPath("arithmetic-v4.json");
   await (await downloading).saveAs(path);
-  expect(JSON.parse(await readFile(path, "utf8")).tables).toMatchObject(columns);
+  expect(JSON.parse(await readFile(path, "utf8")).tables).toMatchObject({ ...columns, ...division });
+  expect(await divisionRows()).toEqual(before);
 });
 
 test("goal and animation settings persist in both locales and all four calm fox states exist", async ({

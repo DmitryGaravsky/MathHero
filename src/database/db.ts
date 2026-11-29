@@ -11,6 +11,14 @@ import type {
   ColumnJournalEntry,
   ColumnSession,
 } from "../engine/column/session";
+import type { DivisionFeature } from "../engine/division/arithmetic";
+import type { DivisionFeatureProgress } from "../engine/division/evidence";
+import type {
+  DivisionCheck,
+  DivisionCursor,
+  DivisionJournalEntry,
+  DivisionSession,
+} from "../engine/division/session";
 import {
   replayLearning,
   type JournalEntry,
@@ -43,6 +51,24 @@ export interface ColumnSeenRow {
   bits: Uint8Array;
 }
 
+export interface DivisionSessionRow {
+  session: DivisionSession;
+  owner: string | null;
+  revision: number;
+  open?: "open";
+}
+
+export interface DivisionStateRow {
+  id: "state";
+  generation: string;
+  cursor: DivisionCursor;
+}
+
+export interface DivisionSeenRow {
+  id: "seen";
+  bits: Uint8Array;
+}
+
 export class MathHeroDB extends Dexie {
   sessions!: Table<Session, string>;
   progress!: Table<PairProgress, string>;
@@ -58,6 +84,12 @@ export class MathHeroDB extends Dexie {
   columnJournal!: Table<ColumnJournalEntry, number>;
   columnSeen!: Table<ColumnSeenRow, ColumnOperation>;
   columnState!: Table<ColumnStateRow, "state">;
+  divisionSessions!: Table<DivisionSessionRow, string>;
+  divisionChecks!: Table<DivisionCheck, string>;
+  divisionProgress!: Table<DivisionFeatureProgress, DivisionFeature>;
+  divisionJournal!: Table<DivisionJournalEntry, number>;
+  divisionSeen!: Table<DivisionSeenRow, "seen">;
+  divisionState!: Table<DivisionStateRow, "state">;
   constructor(name = "math-hero") {
     super(name);
     this.version(1).stores({
@@ -122,6 +154,14 @@ export class MathHeroDB extends Dexie {
       columnJournal: "sequence, sessionId",
       columnSeen: "operation",
       columnState: "id",
+    });
+    this.version(6).stores({
+      divisionSessions: "session.id, &open, &session.startSequence",
+      divisionChecks: "id, sessionId, &sequence",
+      divisionProgress: "feature",
+      divisionJournal: "sequence, sessionId",
+      divisionSeen: "id",
+      divisionState: "id",
     });
   }
 }

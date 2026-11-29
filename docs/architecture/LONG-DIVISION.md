@@ -137,27 +137,66 @@ time zone. Gaps apply before issuance, so waiting on an issued example cannot
 turn it into a qualifying review. These pilot rules describe observed delayed
 performance and carry no multiplication mastery or achievement effects.
 
-## Persistence integration
+## IndexedDB and ownership
+
+Dexie schema 6 (native IndexedDB version 60) adds six division stores without
+rewriting the fourteen pre-existing stores. New stores start empty.
+
+| Store | Key and use |
+| --- | --- |
+| `divisionSessions` | Session ID, a unique marker for the sole open session, and an index on start sequence. The row wraps the full session with local owner and revision. |
+| `divisionChecks` | Stable check ID, indexed by check sequence and session ID. |
+| `divisionProgress` | Feature key. Each of the five features has at most one aggregate row. |
+| `divisionJournal` | Contiguous division sequence, indexed by session ID. |
+| `divisionSeen` | A single bitset row for previously issued operands. Membership is bounded by the three-digit by one-digit operand domain. |
+| `divisionState` | A single row for the generation and the journal cursor. |
+
+`DivisionRepository.readOpen` observes the generation and open snapshot in a
+single read. `claim` compares that observation in its write transaction and
+starts a session when the observation is still empty. An explicit resume may
+take ownership from the observed owner. Subsequent edits and commands require
+the latest token from a successful write. A token binds session ID,
+generation, owner and revision. Every accepted write increments the revision.
+Pause can save an input/time checkpoint and release ownership in one write.
+Checkpoint, claim and release of an existing session consume no journal
+sequence. A closed session drops its owner and open marker.
 
 `applyDivisionEvent` takes a previously validated snapshot, open session ID,
 cursor, feature progress and seen-pair membership. It returns a new snapshot,
 cursor, optional check, optional issued selection and changed feature rows.
-Commit these and the event together. The repository owns ID uniqueness, the
-generation/owner/revision token, one-open-session lookup and contiguous
-sequence allocation. Check ownership before either a checkpoint or a command,
-including retry, hint, bring-down and scheduled advance. Rotate the generation
-on full replacement so stale tabs and queued callbacks cannot write into it.
-No live transaction needs to scan the journal.
+The repository commits these and the event together. For selection, it reads
+the bounded feature table and bitset. Checkpoints and ordinary commands make
+no history scans. All repository writes accept an `AbortSignal` and can be
+cancelled up to the native transaction commit. Once a claim commits,
+the controller must use its returned token to release ownership on departure.
 
-For full restore, `replayDivisionJournal` validates and sorts the division
-journal by sequence, checks legal phases and regenerates sessions, checks,
-feature progress, the open session ID, cursor and seen set. Validate snapshots
-with `validateDivisionSessionSnapshot`, which allows the one currently open
-editable/time tail and verifies all other fields against replay. Compare check
-and progress records exactly with `sameDivisionValue` after matching unique
-keys and verifying complete coverage. Validate every module before a unified
-replacement transaction. Older backups retain their existing scopes, leaving
-division outside their replacement. Ownership is local and never portable.
+## Backup format and replacement scope
+
+| Backup version | Database schema | Replacement scope |
+| --- | --- | --- |
+| 4 | 6 | Multiplication, column addition and subtraction, long division, and preferences. |
+| 3 | 5 | Multiplication, column addition and subtraction, and preferences. |
+| 2 | 4 | Multiplication and preferences. |
+| 1 | 3 | Multiplication and preferences. |
+
+Version 4 carries the four portable division tables for sessions, checks,
+progress and journal. Export uses a consistent read and validates the payload
+it produces. `replayDivisionJournal` sorts by sequence, checks legal phases
+and regenerates snapshots, checks, feature progress, open session ID, cursor
+and seen set. `validateDivisionSessionSnapshot` allows the current open
+editable/time tail and verifies all other fields against replay. Import
+requires exact check and feature records, unique keys and complete coverage.
+It validates every module in the file before replacing any table.
+
+Each restore replaces its scope in one transaction and keeps the device-local
+PIN verifier. Division owner, revision, open marker, generation, cursor and
+seen bitset stay out of the file. Restore rebuilds the derived data and wraps
+restored sessions with an unclaimed revision zero. A v4 restore rotates both
+arithmetic generations, including when clearing them with an empty backup.
+A v3 restore rotates only the column generation and preserves the full
+division state, including active ownership. Versions 1 and 2 preserve both
+arithmetic domains. The Settings preview counts issued examples, step checks
+and division sessions separately.
 
 The v1 event shape, first-block rules, field ordering, catalogue and selection
 priorities are replay contracts. A later policy needs an explicit version

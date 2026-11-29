@@ -22,8 +22,8 @@ No 1.3 artifact or physical-device check is claimed by this preparation record.
 
 | Stage | Scope | Chat | Review |
 | --- | --- | --- | --- |
-| 1 | Pure arithmetic, draft/session, generation and evidence replay | `01a226ea-57df-77c2-ad07-3f56e6360eb0` | Local review accepted; PR CI pending |
-| 2 | Additive persistence, ownership and backup compatibility | Not started | Pending |
+| 1 | Pure arithmetic, draft/session, generation and evidence replay | `01a226ea-57df-77c2-ad07-3f56e6360eb0` | Accepted; [PR #14](https://github.com/DmitryGaravsky/MathHero/pull/14) merged |
+| 2 | Additive persistence, ownership and backup compatibility | `01a22703-e973-72d2-9440-f97990b436f6` | Local review accepted; PR CI pending |
 | 3 | Child notebook UI, input, lifecycle and offline resume | Not started | Pending |
 | 4 | Parent reporting, evidence presentation and accessibility | Not started | Pending |
 | 5 | Release documentation, native upgrades and complete regression | Not started | Pending |
@@ -44,6 +44,27 @@ Local lint and typecheck passed; all 130 unit tests passed, including 27 divisio
 tests and exhaustive reconstruction of 2,545 exact pairs. The coordinator
 independently reran the unit suite. See [the stage handoff](stages/division-01-engine.md).
 This stage does not integrate the engine into the distributed application.
+The full [stage CI](https://github.com/DmitryGaravsky/MathHero/actions/runs/46255249710)
+passed against `15b5050c630cca57638b23d047c27c1e6618a85f` before integration.
+It reported 130 unit tests, 306 browser scenarios, 10 PWA checks and 12 native
+upgrade checks passed. Six intentionally duplicated diagnostic scenarios were
+skipped, as in the accepted baseline.
+The stage was merged into `codex/release-1.3` as `952be3a`.
+
+After this stage, the human explicitly approved the thin selected first-block
+bracket in the design chat. The coordinator independently read that decision;
+the requirement and theme/independence acceptance check are included for stage 3.
+
+### Stage 2 evidence — 29 November 2026
+
+The coordinator reviewed additive schema 6, generation/owner/revision checks,
+transactional commands and full backup v4 validation. V1/v2/v3 restore scopes
+remain bounded to their original modules. The published 1.2 fixture reproduces
+its worker revision and preserves all fourteen old native stores and indexes.
+Local lint, typecheck and build passed, with 138 unit tests, 112 affected browser
+checks, 10 PWA checks and 16 native upgrade checks passed. See
+[the stage handoff](stages/division-02-storage.md). These are candidate checks;
+natural 1.2 worker activation and full release acceptance remain later work.
 
 Required examples include 648/3, 156/3, 816/4, 840/4 and correction of 100/4.
 Exhaustive arithmetic reconstruction covers all supported exact operand pairs.

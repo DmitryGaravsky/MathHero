@@ -6,7 +6,7 @@ import type { PairProgress } from "../../src/engine/learning/progress";
 import type { Attempt } from "../../src/engine/sessions/diagnostic";
 import { nativeSnapshot, rows } from "../support/nativeSnapshot";
 import { goParent, openParent } from "../support/parentMode";
-import { expectEmptyColumnStores } from "./columnStores";
+import { expectEmptyColumnAndDivisionStores } from "./databaseStores";
 
 const provenance = {
   commit: "9309abde58cff9c001e7944f29d2b727965ee093",
@@ -57,7 +57,7 @@ test("upgrades the empty native published 1.1 database", async ({ page, request 
   await serve(request, "candidate");
   await page.reload();
   await expect(page.locator(".app-shell")).toHaveAttribute("data-mode", "child");
-  expect(expectEmptyColumnStores(await nativeSnapshot(page))).toEqual(old.stores);
+  expect(expectEmptyColumnAndDivisionStores(await nativeSnapshot(page))).toEqual(old.stores);
 });
 
 test("preserves the populated native 1.1 database and imports its published v2 export", async ({ page, request }, info) => {
@@ -134,15 +134,16 @@ test("preserves the populated native 1.1 database and imports its published v2 e
   await serve(request, "candidate");
   await page.reload();
   await expect(page.locator(".app-shell")).toHaveAttribute("data-mode", "child");
-  expect(expectEmptyColumnStores(await nativeSnapshot(page))).toEqual(old.stores);
+  expect(expectEmptyColumnAndDivisionStores(await nativeSnapshot(page))).toEqual(old.stores);
   await openParent(page, undefined, "4321");
   await expect(page.getByRole("combobox", { name: "Tema" })).toHaveValue("dark");
-  const { backup: candidate } = await downloadBackup(page, info, "candidate-v3.json");
-  expect(candidate).toMatchObject({ version: 3, databaseVersion: 5 });
+  const { backup: candidate } = await downloadBackup(page, info, "candidate-v4.json");
+  expect(candidate).toMatchObject({ version: 4, databaseVersion: 6 });
   const portable = {
     ...backup.tables,
     sessions: backup.tables.sessions.map((session) => ({ ...session, owner: null })),
     columnSessions: [], columnAttempts: [], columnProgress: [], columnJournal: [],
+    divisionSessions: [], divisionChecks: [], divisionProgress: [], divisionJournal: [],
   };
   expect(candidate.tables).toEqual(portable);
 
@@ -152,7 +153,7 @@ test("preserves the populated native 1.1 database and imports its published v2 e
   await dialog.getByRole("button", { name: "Reemplazar y restaurar" }).click();
   await expect(page.getByRole("status")).toContainText("Copia restaurada");
   expect(rows(await nativeSnapshot(page), "parentGate")).toEqual([pin]);
-  const { backup: restored } = await downloadBackup(page, info, "restored-v3.json");
+  const { backup: restored } = await downloadBackup(page, info, "restored-v4.json");
   expect(restored.tables).toEqual(portable);
   await page.reload();
   await openParent(page, undefined, "4321");

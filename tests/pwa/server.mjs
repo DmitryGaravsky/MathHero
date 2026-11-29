@@ -8,7 +8,11 @@ let release = "A";
 let failAsset = false;
 let failIcon = false;
 const root = new URL("../../dist/", import.meta.url);
-const published = { legacy: process.env.MATH_HERO_LEGACY_DIST, published11: process.env.MATH_HERO_11_DIST };
+const published = {
+  legacy: process.env.MATH_HERO_LEGACY_DIST,
+  published11: process.env.MATH_HERO_11_DIST,
+  published12: process.env.MATH_HERO_12_DIST,
+};
 const port = Number(process.env.MATH_HERO_TEST_PORT ?? 4174);
 const types = { html: "text/html", js: "text/javascript", css: "text/css", png: "image/png", svg: "image/svg+xml", webmanifest: "application/manifest+json" };
 createServer(async (request, response) => {
