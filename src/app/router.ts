@@ -19,8 +19,10 @@ export const parentNavigation = [
   "settings",
 ] as const;
 export const childNavigation = ["home", "training", "achievements"] as const;
-export const columnRoutes = { addition: "column-addition", subtraction: "column-subtraction" } as const satisfies
-  Record<ColumnOperation, string>;
+export type NotebookOperation = ColumnOperation | "division";
+export const columnRoutes = {
+  addition: "column-addition", subtraction: "column-subtraction", division: "column-division",
+} as const satisfies Record<NotebookOperation, string>;
 export const columnReportRoutes = { addition: "column-addition-report", subtraction: "column-subtraction-report" } as const satisfies
   Record<ColumnOperation, string>;
 const routes = [...parentNavigation, ...childNavigation, "diagnostic", "weak", "columns",

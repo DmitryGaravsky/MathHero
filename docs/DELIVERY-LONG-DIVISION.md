@@ -23,8 +23,8 @@ No 1.3 artifact or physical-device check is claimed by this preparation record.
 | Stage | Scope | Chat | Review |
 | --- | --- | --- | --- |
 | 1 | Pure arithmetic, draft/session, generation and evidence replay | `01a226ea-57df-77c2-ad07-3f56e6360eb0` | Accepted; [PR #14](https://github.com/DmitryGaravsky/MathHero/pull/14) merged |
-| 2 | Additive persistence, ownership and backup compatibility | `01a22703-e973-72d2-9440-f97990b436f6` | Local review accepted; PR CI pending |
-| 3 | Child notebook UI, input, lifecycle and offline resume | Not started | Pending |
+| 2 | Additive persistence, ownership and backup compatibility | `01a22703-e973-72d2-9440-f97990b436f6` | Accepted; [PR #15](https://github.com/DmitryGaravsky/MathHero/pull/15) merged |
+| 3 | Child notebook UI, input, lifecycle and offline resume | `01a22729-75f5-7bb3-be99-7f525e895859` | Local review accepted; integration CI pending |
 | 4 | Parent reporting, evidence presentation and accessibility | Not started | Pending |
 | 5 | Release documentation, native upgrades and complete regression | Not started | Pending |
 
@@ -65,6 +65,30 @@ Local lint, typecheck and build passed, with 138 unit tests, 112 affected browse
 checks, 10 PWA checks and 16 native upgrade checks passed. See
 [the stage handoff](stages/division-02-storage.md). These are candidate checks;
 natural 1.2 worker activation and full release acceptance remain later work.
+Full [stage CI](https://github.com/DmitryGaravsky/MathHero/actions/runs/46258631225)
+passed against `de21d297dbf8a199932cf221d597f875c934e141` before integration as
+`9ac573a137ec57c2a36007d85db83cc714498960`.
+
+The coordinator independently fetched the public 1.2 worker on 29 November 2026:
+revision `d8377b92265b069a569b`, SHA-256
+`c5a74c317d8f43ddf06dca85def7da303060902371297d80638c776efcad2b23`.
+The hosted baseline still matched the accepted 1.2 artifact during development.
+
+### Stage 3 review — 29 November 2026
+
+The coordinator reviewed the controller's queued checkpoints, ownership and
+feedback guards, route integration and notebook rendering. Review corrections
+retained the familiar three-column keypad, added a neutral first-block selection
+prompt after a prefix error, and tightened short landscape spacing. The coordinator
+visually inspected the current row and keypad together at 320 × 568 and 568 × 320,
+the explicit quotient zero, and the bracket retained after a committed first step.
+The band and input outline remain distinct. Browser evidence is emulation,
+not physical-device acceptance. Local lint, typecheck and build passed, with
+147 unit tests, 56 division browser scenarios, 168 existing affected browser
+scenarios and 12 built-worker PWA checks passed. Sixteen targeted screenshot
+scenarios passed after synchronizing captures with committed rows and locale
+changes. The coordinator inspected the refreshed Russian dark-theme bracket.
+See [the stage handoff](stages/division-03-child.md). Full integration CI is pending.
 
 Required examples include 648/3, 156/3, 816/4, 840/4 and correction of 100/4.
 Exhaustive arithmetic reconstruction covers all supported exact operand pairs.
