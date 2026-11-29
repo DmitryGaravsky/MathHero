@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { devices, expect, test, type Locator, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import type { FullBackup } from "../../src/database/backup";
 import type { DivisionSessionRow } from "../../src/database/db";
@@ -47,7 +47,23 @@ async function assertGuide(page: Page, place: number) {
 }
 
 async function assertNoOverflow(page: Page) {
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+  const width = page.viewportSize()!.width;
+  const { scrollWidth, elements } = await page.evaluate((width) => {
+    const { scrollWidth } = document.documentElement;
+    if (scrollWidth <= width) return { scrollWidth, elements: [] };
+    const elements = [...document.querySelectorAll("body *")].flatMap((element) => {
+      const rect = element.getBoundingClientRect();
+      const right = Math.round(rect.right + window.scrollX);
+      const contentRight = Math.round(rect.left + window.scrollX + element.scrollWidth);
+      if (!rect.width || Math.max(right, contentRight) <= width) return [];
+      return [{
+        element: `${element.tagName.toLowerCase()} ${element.getAttribute("class") ?? ""}`.trim(),
+        right, contentRight, text: element.textContent?.trim().slice(0, 65),
+      }];
+    }).slice(0, 12);
+    return { scrollWidth, elements };
+  }, width);
+  expect(scrollWidth, `Horizontal overflow at ${width}px: ${JSON.stringify(elements)}`).toBeLessThanOrEqual(width);
 }
 
 async function bounds(element: Locator) {
@@ -273,10 +289,30 @@ test("816 / 4 keeps blank and typed zero distinct across pause, layout changes a
   await page.screenshot({ path: info.outputPath("816-final-entry-dark-ru.png") });
   if (info.project.name.endsWith("phone-portrait")) {
     const original = page.viewportSize()!;
+    for (const [profile, orientation] of [["iPhone 13", "portrait"], ["iPhone 13 landscape", "landscape"]] as const) {
+      await page.setViewportSize(devices[profile].viewport);
+      await assertNoOverflow(page);
+      await frameWorkAndKeypad(page, ru);
+      await page.screenshot({ path: info.outputPath(`816-final-entry-iphone-13-${orientation}-ru.png`) });
+    }
     await page.setViewportSize({ width: 320, height: 568 });
     await assertNoOverflow(page);
     await frameWorkAndKeypad(page, ru);
     await page.screenshot({ path: info.outputPath("816-final-entry-320-dark-ru.png") });
+    const widerFont = await page.addStyleTag({ content: ":root { font-family: Verdana, 'DejaVu Sans', sans-serif; }" });
+    await assertNoOverflow(page);
+    const header = page.getByRole("banner");
+    const headerButton = await bounds(header.getByRole("button", { name: ru.parentMode }));
+    const headerBounds = await bounds(header);
+    expect(headerButton.x + headerButton.width).toBeLessThanOrEqual(headerBounds.x + headerBounds.width);
+    await header.screenshot({ path: info.outputPath("816-header-320-wide-font-ru.png") });
+    const notes = page.getByText(ru.divisionMarks, { exact: true });
+    await notes.click();
+    await expect(button(page, "Пометка в разряде «единицы»")).toBeVisible();
+    await assertNoOverflow(page);
+    await notes.click();
+    await frameWorkAndKeypad(page, ru);
+    await widerFont.evaluate((style) => { style.parentNode?.removeChild(style); });
     await page.setViewportSize({ width: 568, height: 320 });
     await assertNoOverflow(page);
     await frameWorkAndKeypad(page, ru);

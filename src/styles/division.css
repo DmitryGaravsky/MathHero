@@ -232,6 +232,29 @@ button.division-entry {
     margin-bottom: 6px;
   }
 }
+@media (max-width: 380px) {
+  .app-shell[data-screen="column-division"] .app-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 4px;
+  }
+  .app-shell[data-screen="column-division"] .brand {
+    min-inline-size: 0;
+    gap: 5px;
+    font-size: 1.125rem;
+    overflow-wrap: anywhere;
+  }
+  .app-shell[data-screen="column-division"] .brand-icon {
+    width: 30px;
+    height: 30px;
+    flex: none;
+  }
+  .app-shell[data-screen="column-division"] .mode-switch {
+    min-inline-size: 0;
+    padding-inline: 4px;
+    overflow-wrap: anywhere;
+  }
+}
 @media (max-width: 700px) and (max-height: 740px) {
   .app-shell[data-screen="column-division"]:has(.division-card) {
     padding-bottom: 0;

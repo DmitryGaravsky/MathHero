@@ -24,7 +24,7 @@ No 1.3 artifact or physical-device check is claimed by this preparation record.
 | --- | --- | --- | --- |
 | 1 | Pure arithmetic, draft/session, generation and evidence replay | `01a226ea-57df-77c2-ad07-3f56e6360eb0` | Accepted; [PR #14](https://github.com/DmitryGaravsky/MathHero/pull/14) merged |
 | 2 | Additive persistence, ownership and backup compatibility | `01a22703-e973-72d2-9440-f97990b436f6` | Accepted; [PR #15](https://github.com/DmitryGaravsky/MathHero/pull/15) merged |
-| 3 | Child notebook UI, input, lifecycle and offline resume | `01a22729-75f5-7bb3-be99-7f525e895859` | Local review accepted; integration CI pending |
+| 3 | Child notebook UI, input, lifecycle and offline resume | `01a22729-75f5-7bb3-be99-7f525e895859` | [PR #16](https://github.com/DmitryGaravsky/MathHero/pull/16); CI correction in progress |
 | 4 | Parent reporting, evidence presentation and accessibility | Not started | Pending |
 | 5 | Release documentation, native upgrades and complete regression | Not started | Pending |
 
@@ -88,7 +88,15 @@ not physical-device acceptance. Local lint, typecheck and build passed, with
 scenarios and 12 built-worker PWA checks passed. Sixteen targeted screenshot
 scenarios passed after synchronizing captures with committed rows and locale
 changes. The coordinator inspected the refreshed Russian dark-theme bracket.
-See [the stage handoff](stages/division-03-child.md). Full integration CI is pending.
+See [the stage handoff](stages/division-03-child.md).
+The first [stage CI](https://github.com/DmitryGaravsky/MathHero/actions/runs/46262210125)
+passed 360 browser scenarios but found 334 px document overflow at a 320 px
+viewport in both Linux browser engines. Six diagnostic duplicates were skipped.
+The coordinator returned the stage for correction. Wider-font local reproduction
+isolated the parent-mode button in the compact header. The corrected header
+passed eight targeted browser scenarios, including the 320 px regression and
+both iPhone 13 browser viewport sizes. The coordinator inspected its wider-font
+capture. Lint, typecheck and build passed again; Linux CI confirmation is pending.
 
 Required examples include 648/3, 156/3, 816/4, 840/4 and correction of 100/4.
 Exhaustive arithmetic reconstruction covers all supported exact operand pairs.

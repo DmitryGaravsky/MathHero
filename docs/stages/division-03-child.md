@@ -84,11 +84,47 @@ viewports.
 | 816 ÷ 4, completed board, light ES tablet | `test-results/division-03/divisionExperience-816-4-k-6faf2-and-full-backup-replacement-chromium-tablet-portrait/816-complete-light-es.png` |
 | 816 ÷ 4, completed board, dark RU phone | `test-results/division-03/divisionExperience-816-4-k-6faf2-and-full-backup-replacement-webkit-phone-portrait/816-complete-dark-ru.png` |
 
+## Compact header correction — 29 November 2026
+
+[PR #16 verification](https://github.com/DmitryGaravsky/MathHero/actions/runs/46262210125)
+for `9e07376` passed 360 browser cases with six intentional skips and two
+failures. Linux Chromium and WebKit both measured a 334px document scroll
+width at the 320 × 568 Russian resize in the 816 ÷ 4 scenario.
+
+Windows Chromium and WebKit reproduced the same failure mode at 330px with
+Verdana substituted for the default system font. The measured right edge of
+the parent-mode button was 330px while the header ended at 310px. The board,
+keypad, navigation, tools and footer stayed within the viewport. The compact
+division header now reserves the language switch's width and puts the brand
+and mode control in bounded, wrappable columns. The narrow layout uses a
+smaller brand icon and tighter spacing. Both labels remain readable and the
+test still checks the document's full scroll width. A failure now reports
+the elements that extend beyond the viewport.
+
+The correction build passed lint, typecheck and distribution verification.
+Worker revision `6d54201a698edda8864a` precaches nine app assets. The 816 ÷ 4
+scenario retains the 320 × 568 and 568 × 320 regressions. Its 320px Russian
+check also uses a wider font, verifies the mode button stays inside the header,
+opens the marks controls and checks the whole board and keypad fit together.
+
+The existing 390 × 844 and 844 × 390 phone projects exercise iPhone 13
+full-screen CSS dimensions. The 816 ÷ 4 scenario also checks the installed
+Playwright iPhone 13 browser viewport dimensions, 390 × 664 and 750 × 342,
+in both engines. These checks use the project's emulated mobile browser.
+All eight `816 / 4` reruns passed across the phone and tablet matrix.
+
+Inspected correction captures are under
+`test-results/division-overflow-after/divisionExperience-816-4-k-6faf2-and-full-backup-replacement-webkit-phone-portrait/`
+relative to the checkout. See `816-header-320-wide-font-ru.png`,
+`816-final-entry-iphone-13-portrait-ru.png` and
+`816-final-entry-iphone-13-landscape-ru.png`. The corrected candidate awaits
+Linux CI confirmation.
+
 ## Outstanding acceptance
 
-- Real iPhone and iPad acceptance, hosted checks and release publication
-  belong to the complete release. Local Windows Chromium and WebKit runs use
-  emulated phone and tablet viewports.
+- Physical acceptance covers iPhone 13 as the minimum phone target and iPad,
+  both in portrait and landscape. The user performs those checks. Hosted
+  checks and release publication belong to the complete release.
 - The full subtract-zero row follows the pilot interaction defaults. Its
   fit with the child's school convention remains a device-acceptance question.
 - Page departure drains accepted edits while the browser lets IndexedDB run.
