@@ -18,23 +18,25 @@ can remove local history. Save copies outside the browser.
    leaves it intact.
 4. Open the relevant practice and explicitly resume any unfinished session.
 
-- Current exports use backup format v3. Restoring one replaces both
-  multiplication and column arithmetic history, all unfinished sessions, and
-  preferences.
-- Older v1 and v2 backups replace multiplication history, unfinished
-  multiplication sessions, and preferences. They preserve column history
-  and unfinished addition and subtraction sessions.
+| Format | Data replaced on the destination | Data preserved on the destination |
+| --- | --- | --- |
+| v4, exported by 1.3.0 | Multiplication, addition, subtraction and division history and unfinished practice, plus preferences | Local parent PIN |
+| v3, exported by 1.2 | Multiplication, addition and subtraction history and unfinished practice, plus preferences | All division data and the local parent PIN |
+| v1 or v2 | Multiplication history and unfinished practice, plus preferences | All addition, subtraction and division data and the local parent PIN |
 
-Opening 1.2 in the same browser and storage container automatically updates
-the local database. Existing multiplication history, preferences, awards,
-saved practice and the custom PIN carry forward. Use `v3` exports to transfer
-the new column sessions to another installation of 1.2.
+Opening 1.3.0 in the same browser and storage container automatically updates
+the local database to schema 6 (IndexedDB version 60). Existing multiplication
+history and awards, addition and subtraction drafts and evidence,
+preferences and the custom PIN carry forward. Use a v4 export to transfer
+division sessions. The app validates the entire file before replacing its
+specified scope in a single transaction.
 
 Your custom parent PIN stays on the destination device. Backups contain
 learning history and preferences, so store them as private files. MathHero
 collects no child name or account identifier.
 
-Wait for Pause or Save and exit to finish before closing. In column practice
-this saves your answer digits, marks, selected place, help already requested
-and feedback together. An abrupt exit can interrupt a pending save. If two
-windows open the same practice, the most recent explicit Resume takes control.
+Wait for Pause or Save and exit to finish before closing. Addition and
+subtraction keep the digits, marks, selected place, help exposure and feedback.
+Division also keeps the starting block, rows, brought-down digits, the active
+field and pending bring-down. An abrupt exit can interrupt a pending save. If
+two windows open the same practice, the most recent explicit Resume takes control.

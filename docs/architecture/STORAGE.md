@@ -1,6 +1,6 @@
 # Persistence, resume and backup
 
-Storage reference for MathHero 1.2.
+Storage reference for MathHero 1.3.0.
 
 ## Multiplication answer lifecycle
 
@@ -41,32 +41,44 @@ skill rows. Issuing an exercise also reads one operation-specific pair bitmap
 of 50,682 bytes. The global column cursor orders events across both operations
 and tracks the highest committed wall time.
 
+## Long division answer lifecycle
+
+Division has one open session with its own generation, owner and revision.
+The draft saves the first block, checked rows, current quotient digit, product
+and remainder entries, marks, active field, help exposure and pending
+bring-down. Active time accumulates per example. The controller serializes
+checkpoints and commands. A command commits the session, journal event,
+changed checks and feature evidence, and new selection together as applicable.
+Pause can checkpoint and release ownership atomically. Stale writes fail
+against the current token. See the [long division contract](LONG-DIVISION.md).
+
 ## Migration and backup
 
-Schema v5 adds six empty column stores. The eight published v4 stores, including
-the local PIN verifier, keep their native indexes and rows. The upgrade from
-published v3 also adds the parent verifier store. Earlier schema upgrades create
-the multiplication journal and rebuild derived data for pre-journal databases.
-Workers that are still serving 1.1 keep the old client active while 1.2 is
-waiting. The database upgrade runs when the candidate app first opens after
-activation. See the [native upgrade checks](../development/TESTING.md).
+Dexie schema 6 adds six empty division stores at native IndexedDB version 60.
+The fourteen schema 5 stores keep their native indexes and rows. Earlier
+upgrades still create the column and PIN stores and rebuild derived data for
+pre-journal multiplication databases. The installed worker continues to serve
+old assets while the new worker waits for all controlled app windows to close.
+The database upgrade runs when the updated app first opens. See the
+[native upgrade checks](../development/TESTING.md).
 
-The exporter writes the v3 JSON envelope for database v5. The importer also
-accepts v1/database v3 and v2/database v4. V1 accepts multiplication policy v1.
-V2 and v3 accept both registered multiplication policies. Validation checks
-record shapes, relationships, exact policy fields and replayed evidence before
-offering confirmation. Column replay reconstructs the journal's outcomes and
-compares sessions, attempts, progress and support proofs. Only an answering
-snapshot can include a later legal editing checkpoint. The file picker accepts
-files up to 20 MB and validation loads the file in memory. The checks establish
-internal consistency of the local backup.
+The exporter writes v4 for schema 6. V4 replaces all four operations and
+preferences. V3/schema 5 replaces multiplication, addition, subtraction and
+preferences and preserves all division state, including ownership. V2/schema 4
+and v1/schema 3 replace multiplication and preferences and preserve both
+arithmetic domains. V1 accepts multiplication policy v1. Later envelopes
+accept both registered multiplication policies. The destination's local PIN
+verifier persists across all formats.
 
-Full v3 restore replaces both practice modules and common preferences in one
-transaction. It clears owners, rebuilds the column pair index and cursor, and
-rotates the column generation every time. V1 and v2 restore replace multiplication
-and common preferences while preserving all column data and its owners. Cancel,
-failed validation and transaction aborts preserve the previous data. The
-destination's local PIN verifier stays in place for all formats.
+Validation checks record shapes, relationships, policy fields and replayed
+evidence before confirmation. The column and division journals reconstruct
+the portable sessions, checks and progress and verify any eligible editing
+checkpoint. The file picker accepts files up to 20 MB and validation loads
+the file in memory. Replacement is atomic in the confirmed scope. It clears
+owners and rebuilds local indexes and cursors for restored arithmetic
+domains, rotating both arithmetic generations for v4 and only the column
+generation for v3. Cancellation, failed validation and transaction aborts
+preserve previous data.
 
 ## Parent gate
 

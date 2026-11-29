@@ -1,4 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import es from "../../src/locales/es.json" with { type: "json" };
+import { bring, button, chooseDivision, enterStep, field, notebook } from "../support/divisionControls";
+import { importDivisionFixture } from "../support/divisionFixtures";
 import { openParent } from "../support/parentMode";
 
 async function ready(page: Page) {
@@ -40,6 +43,44 @@ async function waitUpdate(page: Page) {
 
 test.beforeEach(async ({ request }) => {
   await request.post("http://127.0.0.1:4174/__test/release?version=A");
+});
+
+test("built worker reopens the division notebook offline and commits the explicit zero row", async ({ page, context }) => {
+  await importDivisionFixture(page, "816/4");
+  await ready(page);
+  await chooseDivision(page);
+  await enterStep(page, ["2", "8", "0"]);
+  await bring(page, "1");
+  await expect(field(page, es.divisionQuotient)).toHaveText("");
+  await field(page, es.divisionQuotient).focus();
+  await page.keyboard.press("0");
+  await expect(field(page, es.divisionQuotient)).toHaveText("0");
+  await button(page, es.pause).click();
+  await expect(page.getByRole("heading", { name: es.paused })).toBeVisible();
+  expect((await registration(page)).scope).toBe("http://127.0.0.1:4174/MathHero/");
+  await context.setOffline(true);
+  await page.close();
+  const reopened = await context.newPage();
+  await reopened.goto("./#column-division");
+  await expect(reopened.getByRole("heading", { name: es.paused })).toBeVisible();
+  await button(reopened, es.resumeLearning).click();
+  await expect(notebook(reopened)).toHaveAccessibleName("816 dividido entre 4");
+  await expect(field(reopened, es.divisionQuotient)).toHaveText("0");
+  await expect(field(reopened, es.divisionProduct)).toBeFocused();
+  await reopened.keyboard.press("0");
+  await field(reopened, es.divisionRemainder).focus();
+  await reopened.keyboard.press("1");
+  await reopened.keyboard.press("Enter");
+  await bring(reopened, "6");
+  await expect(notebook(reopened).getByRole("img", { name: "Resto · 1" })).toBeVisible();
+  await expect(notebook(reopened).getByRole("img", { name: "Cifra bajada · 6" })).toBeVisible();
+  await button(reopened, es.pause).click();
+  await expect(reopened.getByRole("heading", { name: es.paused })).toBeVisible();
+  await reopened.reload();
+  await button(reopened, es.resumeLearning).click();
+  await expect(notebook(reopened).getByRole("group", { name: es.divisionQuotient })).toHaveText("20");
+  await expect(field(reopened, es.divisionQuotient)).toHaveText("");
+  await expect(notebook(reopened).getByRole("img", { name: "Cifra bajada · 6" })).toBeVisible();
 });
 
 test("production manifest, scoped assets, offline learning and new-window resume", async ({ page, context }, info) => {

@@ -1,16 +1,13 @@
 # Scope and future ideas
 
-Scope statement for MathHero 1.2.
+Scope statement for MathHero 1.3.0.
 
-MathHero 1.2 covers multiplication for factors 1–12 and addition and subtraction
-with two three-digit operands. See [implemented features](FEATURES.md) and the
-[1.2 delivery record](../DELIVERY-COLUMN-ARITHMETIC.md) for release verification
-and publication status. The [1.2 device record](../DEVICE-ACCEPTANCE-1.2.md)
-records completed user acceptance on iPhone and iPad and retains the extended
-checklist for future regressions. The completed
-[1.1 device record](../DEVICE-ACCEPTANCE.md) covers the earlier multiplication release.
+MathHero 1.3.0 covers multiplication for factors 1–12, addition and subtraction
+with two three-digit operands, and exact long division of a three-digit
+number by a digit from 1 to 9. See [implemented features](FEATURES.md),
+the [1.3 delivery record](../DELIVERY-LONG-DIVISION.md) and the
+[physical-device checklist](../DEVICE-ACCEPTANCE-1.3.md).
 
 The [original MVP proposal](../specification.txt) lists inverse division facts,
-column multiplication, long division and mixed operations as future ideas.
-They have no scheduled release. Accounts, child profiles, backend services,
-cloud sync, telemetry, voice input and competitive play are outside 1.2 scope.
+column multiplication and mixed operations as future ideas. They have no
+scheduled release. The division scope for 1.3.0 uses a final remainder of zero.

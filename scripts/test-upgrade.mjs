@@ -32,7 +32,10 @@ function buildPublishedRelease(commit, workerRevision) {
 
 const mvp = buildPublishedRelease("923d1f634047322e688eafb38679ad3dba66e1d7", "7a73513eb82bcfc66d1d");
 const release11 = buildPublishedRelease("9309abde58cff9c001e7944f29d2b727965ee093", "01ee92a8204ef083b478");
+const release12 = buildPublishedRelease("f992f04372481c422a46e62d45b98dc608d84ac3", "d8377b92265b069a569b");
 run(process.execPath, [
   join(root, "node_modules", "@playwright", "test", "cli.js"),
   "test", "--config", "playwright.upgrade.config.ts", ...process.argv.slice(2),
-], root, { ...process.env, MATH_HERO_LEGACY_DIST: mvp, MATH_HERO_11_DIST: release11 });
+], root, {
+  ...process.env, MATH_HERO_LEGACY_DIST: mvp, MATH_HERO_11_DIST: release11, MATH_HERO_12_DIST: release12,
+});

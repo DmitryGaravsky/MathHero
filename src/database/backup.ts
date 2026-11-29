@@ -15,9 +15,16 @@ import {
   replayColumnJournal, sameColumnValue, validateColumnSessionSnapshot,
 } from "../engine/column/replay";
 import type { ColumnAttempt, ColumnJournalEntry, ColumnSession } from "../engine/column/session";
+import type { DivisionFeatureProgress } from "../engine/division/evidence";
+import {
+  replayDivisionJournal, sameDivisionValue, validateDivisionSessionSnapshot,
+} from "../engine/division/replay";
+import type { DivisionCheck, DivisionJournalEntry, DivisionSession } from "../engine/division/session";
 import { columnSessionRow, columnTables } from "./columnRepository";
 import { ColumnSeen } from "./columnSeen";
 import { db, type MathHeroDB } from "./db";
+import { divisionSessionRow, divisionTables } from "./divisionRepository";
+import { DivisionSeen } from "./divisionSeen";
 import { sessionTransaction } from "./sessionTransaction";
 
 interface BackupMetadata {
@@ -39,14 +46,23 @@ interface ColumnTables {
   columnProgress: ColumnSkillProgress[];
   columnJournal: ColumnJournalEntry[];
 }
-export type FullBackup = BackupMetadata & {
+interface DivisionTables {
+  divisionSessions: DivisionSession[];
+  divisionChecks: DivisionCheck[];
+  divisionProgress: DivisionFeatureProgress[];
+  divisionJournal: DivisionJournalEntry[];
+}
+export type ColumnBackup = BackupMetadata & {
   version: 3; databaseVersion: 5; tables: MultiplicationTables & ColumnTables;
+};
+export type FullBackup = BackupMetadata & {
+  version: 4; databaseVersion: 6; tables: MultiplicationTables & ColumnTables & DivisionTables;
 };
 export type LegacyBackup = BackupMetadata & { tables: MultiplicationTables } & (
   | { version: 1; databaseVersion: 3 }
   | { version: 2; databaseVersion: 4 }
 );
-export type Backup = LegacyBackup | FullBackup;
+export type Backup = LegacyBackup | ColumnBackup | FullBackup;
 function requireValid(value: unknown): asserts value {
   if (!value) throw new Error("Invalid Math Hero backup");
 }
@@ -110,6 +126,7 @@ function unique(rows: unknown[], key: string) {
 
 const multiplicationNames = ["sessions", "attempts", "progress", "settings", "journal", "rewards", "rewardState"] as const;
 const columnNames = ["columnSessions", "columnAttempts", "columnProgress", "columnJournal"] as const;
+const divisionNames = ["divisionSessions", "divisionChecks", "divisionProgress", "divisionJournal"] as const;
 
 function decodeBackup(input: unknown) {
   safeTree(input);
@@ -119,10 +136,15 @@ function decodeBackup(input: unknown) {
     root.format === "math-hero-backup" &&
       ((root.version === 1 && root.databaseVersion === 3) ||
         (root.version === 2 && root.databaseVersion === 4) ||
-        (root.version === 3 && root.databaseVersion === 5)) &&
+        (root.version === 3 && root.databaseVersion === 5) ||
+        (root.version === 4 && root.databaseVersion === 6)) &&
       timestamp(root.exportedAt),
   );
-  keys(root.tables, [...multiplicationNames, ...(root.version === 3 ? columnNames : [])]);
+  keys(root.tables, [
+    ...multiplicationNames,
+    ...(root.version === 3 || root.version === 4 ? columnNames : []),
+    ...(root.version === 4 ? divisionNames : []),
+  ]);
   const tables = object(root.tables);
   for (const name of multiplicationNames) {
     const rows = tables[name];
@@ -191,7 +213,7 @@ function decodeBackup(input: unknown) {
         /^\d{0,3}$/.test(s.draft) &&
         finite(s.activeMs),
     );
-    requireValid(s.owner === null || (backup.version !== 3 && typeof s.owner === "string"));
+    requireValid(s.owner === null || (backup.version <= 2 && typeof s.owner === "string"));
     requireValid(
       timestamp(s.startedAt) &&
         (s.completedAt === null ||
@@ -361,12 +383,13 @@ function decodeBackup(input: unknown) {
       );
       equal(s.repeats, r?.repeats ?? []);
     }
-  const columnReplay = backup.version === 3 ? validateColumnTables(backup.tables) : null;
-  return { backup, columnReplay };
+  const columnReplay = backup.version === 3 || backup.version === 4 ? validateColumnTables(backup.tables) : null;
+  const divisionReplay = backup.version === 4 ? validateDivisionTables(backup.tables) : null;
+  return { backup, columnReplay, divisionReplay };
 }
 
-function exactColumnRows<T>(actual: readonly unknown[], expected: ReadonlyMap<string, T>,
-  id: (row: Record<string, unknown>) => unknown, matches: (row: unknown, expected: T) => boolean = sameColumnValue,
+function exactRows<T>(actual: readonly unknown[], expected: ReadonlyMap<string, T>,
+  id: (row: Record<string, unknown>) => unknown, matches: (row: unknown, expected: T) => boolean,
 ) {
   const remaining = new Map(expected);
   requireValid(actual.length === remaining.size);
@@ -379,19 +402,32 @@ function exactColumnRows<T>(actual: readonly unknown[], expected: ReadonlyMap<st
   }
 }
 
+function requireRows(rows: readonly unknown[]) {
+  requireValid(Array.isArray(rows) && Object.keys(rows).length === rows.length);
+  for (let i = 0; i < rows.length; i++) requireValid(Object.hasOwn(rows, i));
+}
+
 function validateColumnTables(tables: ColumnTables) {
-  for (const name of columnNames) {
-    const rows = tables[name];
-    requireValid(Array.isArray(rows) && Object.keys(rows).length === rows.length);
-    for (let i = 0; i < rows.length; i++) requireValid(Object.hasOwn(rows, i));
-  }
+  for (const name of columnNames) requireRows(tables[name]);
   const replay = replayColumnJournal(tables.columnJournal);
-  exactColumnRows(tables.columnSessions, replay.sessions, (row) => row.id,
+  exactRows(tables.columnSessions, replay.sessions, (row) => row.id,
     (row, expected) => !!validateColumnSessionSnapshot(expected, row));
-  exactColumnRows(tables.columnAttempts, new Map(replay.attempts.map((row) => [row.id, row])), (row) => row.id);
+  exactRows(tables.columnAttempts, new Map(replay.attempts.map((row) => [row.id, row])), (row) => row.id, sameColumnValue);
   const progress = [...replay.progress.addition.values(), ...replay.progress.subtraction.values()];
-  exactColumnRows(tables.columnProgress, new Map(progress.map((row) => [`${row.operation}:${row.skill}`, row])),
-    ({ operation, skill }) => `${operation}:${skill}`);
+  exactRows(tables.columnProgress, new Map(progress.map((row) => [`${row.operation}:${row.skill}`, row])),
+    ({ operation, skill }) => `${operation}:${skill}`, sameColumnValue);
+  return replay;
+}
+
+function validateDivisionTables(tables: DivisionTables) {
+  for (const name of divisionNames) requireRows(tables[name]);
+  const replay = replayDivisionJournal(tables.divisionJournal);
+  exactRows(tables.divisionSessions, replay.sessions, (row) => row.id, (row, expected) => {
+    replay.sessions.set(expected.id, validateDivisionSessionSnapshot(expected, row));
+    return true;
+  });
+  exactRows(tables.divisionChecks, new Map(replay.checks.map((row) => [row.id, row])), (row) => row.id, sameDivisionValue);
+  exactRows(tables.divisionProgress, replay.progress, (row) => row.feature, sameDivisionValue);
   return replay;
 }
 
@@ -413,10 +449,11 @@ export async function exportBackup(
   database: MathHeroDB = db,
   now = Date.now(),
 ): Promise<FullBackup> {
-  const backup = await database.transaction("r", [...multiplicationTables(database), ...columnTables(database)], async (): Promise<FullBackup> => ({
+  const tables = [...multiplicationTables(database), ...columnTables(database), ...divisionTables(database)];
+  const backup = await database.transaction("r", tables, async (): Promise<FullBackup> => ({
       format: "math-hero-backup",
-      version: 3,
-      databaseVersion: 5,
+      version: 4,
+      databaseVersion: 6,
       exportedAt: now,
       tables: {
         sessions: (await database.sessions.toArray()).map((session) => ({ ...session, owner: null })),
@@ -433,6 +470,10 @@ export async function exportBackup(
         columnAttempts: await database.columnAttempts.toArray(),
         columnProgress: await database.columnProgress.toArray(),
         columnJournal: await database.columnJournal.toArray(),
+        divisionSessions: (await database.divisionSessions.toArray()).map((row) => row.session),
+        divisionChecks: await database.divisionChecks.toArray(),
+        divisionProgress: await database.divisionProgress.toArray(),
+        divisionJournal: await database.divisionJournal.toArray(),
       },
   }));
   validateBackup(backup);
@@ -446,8 +487,8 @@ export async function restoreBackup(
 ) {
   if (!confirmed) return false;
   signal?.throwIfAborted();
-  const { backup, columnReplay } = decodeBackup(input);
-  const column = backup.version === 3 && columnReplay ? {
+  const { backup, columnReplay, divisionReplay } = decodeBackup(input);
+  const column = (backup.version === 3 || backup.version === 4) && columnReplay ? {
     tables: backup.tables,
     cursor: columnReplay.cursor,
     generation: crypto.randomUUID(),
@@ -464,7 +505,16 @@ export async function restoreBackup(
       return hasEntries;
     }).map(({ operation, bits }) => ({ operation, bits })),
   } : null;
-  const tables = [...multiplicationTables(database), ...(column ? columnTables(database) : [])];
+  const division = backup.version === 4 && divisionReplay ? {
+    ...divisionReplay,
+    journal: backup.tables.divisionJournal,
+    generation: crypto.randomUUID(),
+  } : null;
+  const tables = [
+    ...multiplicationTables(database),
+    ...(column ? columnTables(database) : []),
+    ...(division ? divisionTables(database) : []),
+  ];
   await sessionTransaction(database, tables, signal, async () => {
     for (const table of tables) await table.clear();
     await database.sessions.bulkAdd(
@@ -483,6 +533,18 @@ export async function restoreBackup(
       await database.columnJournal.bulkAdd(column.tables.columnJournal);
       await database.columnSeen.bulkAdd(column.seen);
       await database.columnState.add({ id: "state", generation: column.generation, cursor: column.cursor });
+    }
+    if (division) {
+      await database.divisionSessions.bulkAdd([...division.sessions.values()].map(divisionSessionRow));
+      await database.divisionChecks.bulkAdd(division.checks);
+      await database.divisionProgress.bulkAdd([...division.progress.values()]);
+      await database.divisionJournal.bulkAdd(division.journal);
+      if (division.seen.size) {
+        const seen = new DivisionSeen();
+        for (const pair of division.seen) seen.add(pair);
+        await database.divisionSeen.add({ id: "seen", bits: seen.bits });
+      }
+      await database.divisionState.add({ id: "state", generation: division.generation, cursor: division.cursor });
     }
   });
   return true;

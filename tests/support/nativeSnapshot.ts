@@ -31,6 +31,12 @@ export function nativeSnapshot(page: Page, { includePinKeys = false } = {}) {
             })),
           };
         }
+        if (name === "columnSeen" || name === "divisionSeen") {
+          const seenRows = rows as { bits: Uint8Array }[];
+          return { name, keyPath: store.keyPath, autoIncrement: store.autoIncrement, indexes,
+            rows: seenRows.map((row) => ({ ...row, bits: [...row.bits], bitsType: row.bits.constructor.name })),
+          };
+        }
         return { name, keyPath: store.keyPath, autoIncrement: store.autoIncrement, indexes, rows };
       }));
       return { version: db.version, stores };

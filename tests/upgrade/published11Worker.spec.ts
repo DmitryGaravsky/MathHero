@@ -5,7 +5,7 @@ import type { ColumnSessionRow } from "../../src/database/db";
 import es from "../../src/locales/es.json" with { type: "json" };
 import { nativeSnapshot, rows } from "../support/nativeSnapshot";
 import { openParent } from "../support/parentMode";
-import { expectEmptyColumnStores } from "./columnStores";
+import { expectEmptyColumnAndDivisionStores } from "./databaseStores";
 
 const oldCache = "math-hero:/MathHero/:01ee92a8204ef083b478";
 const base = "http://127.0.0.1:4175";
@@ -93,7 +93,7 @@ test("published 1.1 waits for two clients, upgrades offline and preserves both p
   await expect.poll(() => appCaches(candidate)).toEqual([cache]);
   await expect(candidate.getByRole("heading", { name: es.paused })).toBeVisible();
   const upgraded = await nativeSnapshot(candidate);
-  expect(expectEmptyColumnStores(upgraded)).toEqual(old.stores);
+  expect(expectEmptyColumnAndDivisionStores(upgraded)).toEqual(old.stores);
   const script = await candidate.locator('script[type="module"][src]').getAttribute("src");
   const style = await candidate.locator('link[rel="stylesheet"]').getAttribute("href");
   expect(script).not.toBe(oldEntry);

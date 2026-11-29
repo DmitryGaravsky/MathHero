@@ -193,9 +193,9 @@ function legacy(version: 1 | 2): LegacyBackup {
   return version === 1 ? { ...content, tables, version: 1, databaseVersion: 3 } : { ...content, tables, version: 2, databaseVersion: 4 };
 }
 
-it("round trips a full v3 export, rotates generation on every restore and preserves the PIN", async () => {
+it("round trips column data in a full v4 export, rotates generation on every restore and preserves the PIN", async () => {
   const { db, repository, addition, subtraction, backup } = await populated();
-  expect(backup).toMatchObject({ version: 3, databaseVersion: 5 });
+  expect(backup).toMatchObject({ version: 4, databaseVersion: 6 });
   expect(Object.keys(backup.tables)).not.toContain("parentGate");
   expect(backup.tables.columnSessions.every((session) => !Object.hasOwn(session, "owner"))).toBe(true);
   const pin = await db.parentGate.get("parent");

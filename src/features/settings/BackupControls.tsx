@@ -124,18 +124,30 @@ export function BackupControls() {
         }}
       >
         <h2 id="restore-title">{t("replaceData")}</h2>
-        <p id="restore-warning">{t(pending?.version === 3 ? "replaceWarning" : "replaceLegacyWarning")}</p>
+        <p id="restore-warning">{t(
+          pending?.version === 4 ? "replaceWarning" :
+          pending?.version === 3 ? "replaceColumnWarning" : "replaceLegacyWarning",
+        )}</p>
         <p>
           {t("backupPreview", {
             attempts: numbers.format(pending?.tables.attempts.length ?? 0),
             sessions: numbers.format(pending?.tables.sessions.length ?? 0),
           })}
         </p>
-        {pending?.version === 3 && (
+        {(pending?.version === 3 || pending?.version === 4) && (
           <p>
             {t("backupColumnPreview", {
               attempts: numbers.format(pending.tables.columnAttempts.length),
               sessions: numbers.format(pending.tables.columnSessions.length),
+            })}
+          </p>
+        )}
+        {pending?.version === 4 && (
+          <p>
+            {t("backupDivisionPreview", {
+              examples: numbers.format(pending.tables.divisionSessions.reduce((total, session) => total + session.examples.length, 0)),
+              checks: numbers.format(pending.tables.divisionChecks.length),
+              sessions: numbers.format(pending.tables.divisionSessions.length),
             })}
           </p>
         )}

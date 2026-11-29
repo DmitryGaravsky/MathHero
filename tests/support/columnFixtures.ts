@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import type { FullBackup } from "../../src/database/backup";
+import type { ColumnBackup } from "../../src/database/backup";
 import { columnInput, newColumnDraft, type ColumnInput } from "../../src/engine/column/draft";
 import { replayColumnJournal } from "../../src/engine/column/replay";
 import { checkpointColumnDraft, type ColumnJournalEntry } from "../../src/engine/column/session";
@@ -18,7 +18,7 @@ type Example = (typeof columnExamples)[number];
 const primerAt = Date.UTC(2026, 9, 1, 12);
 const exampleAt = primerAt + 2 * 86_400_000;
 
-export function columnFixture(...examples: (Example & { input?: ColumnInput })[]): FullBackup {
+export function columnFixture(...examples: (Example & { input?: ColumnInput })[]): ColumnBackup {
   const journal: ColumnJournalEntry[] = [];
   for (const { operation } of examples) {
     const sessionId = operation + "-primer";

@@ -2,7 +2,49 @@
 
 Status: active engineering and coordination instructions.
 
-## Current release: MathHero 1.2
+## Protected main and branch cleanup
+
+`main` requires a pull request, an up-to-date successful `verify` check from
+GitHub Actions, and resolved review conversations. Protection applies to
+administrators; force pushes and branch deletion are disabled. The required
+GitHub reviewer count is zero for this single-owner project; coordinator
+review remains part of the delivery process. Never bypass branch protection.
+Merged head branches are automatically deleted on GitHub. Before deleting
+other temporary refs, verify that their commits are retained in the intended
+integration or main history. Keep the active release branch through delivery.
+
+## MathHero 1.3.0 release scope
+
+The user authorized implementation on 29 November 2026 after the design chat.
+Read `docs/product/REQUIREMENTS-LONG-DIVISION.md` and
+`docs/DELIVERY-LONG-DIVISION.md`. Use five sequential Sol stage chats in this
+shared checkout. The coordinator owns branches, commits, PRs and acceptance;
+workers must not create chats or agents or perform Git mutations.
+Keep the complete release on `codex/release-1.3` until coordinator acceptance.
+Preserve all existing behavior and stored data. The two child home cards
+lead to multiplication and a notebook chooser for addition, subtraction
+and division. Division has a separate engine and evidence domain. It uses
+four exact examples per session, with a three-digit dividend and divisor
+from 1 to 9. The child selects the first block, writes each step and brings
+down each digit. The place band, bracket and manual marks preserve independent
+credit. Schema 6 adds division stores and v4 backs up all operations and
+preferences. Legacy restores preserve the domains outside their scope.
+
+Prepare release documentation in the release PR against the exact version,
+contents and verified behavior. Mechanical publication must require no later
+wording/status edit. Link releases and CI for live distribution status. Date
+historical evidence and distinguish tested candidates from published artifacts.
+Claim hosted checks only after independent verification. Use
+[GitHub Releases](https://github.com/DmitryGaravsky/MathHero/releases) and
+[deployment CI](https://github.com/DmitryGaravsky/MathHero/actions/workflows/deploy.yml)
+for distribution status and `docs/DEVICE-ACCEPTANCE-1.3.md` for the results
+on physical iPhone and iPad.
+
+Only the human may approve a protected environment or manual publication gate.
+Send its review URL and wait; never approve on their behalf or bypass the gate.
+After their approval, resume monitoring and artifact verification.
+
+## Historical acceptance: MathHero 1.2
 
 The user approved column arithmetic in the design chat on 16 November 2026.
 Read `docs/product/REQUIREMENTS-COLUMN-ARITHMETIC.md` and
@@ -46,16 +88,15 @@ records. All new documentation and comments must be English.
 
 Read `docs/specification.txt` and `docs/DELIVERY.md` before implementing a stage.
 This is a React + TypeScript + Vite PWA for multiplication fluency and
-three-digit column addition/subtraction, with RU/ES, local IndexedDB storage,
-and GitHub Pages deployment. No backend or accounts. The 1.1 baseline is in
-`docs/product/REQUIREMENTS-1.1.md`; the column requirements extend it and the
-original specification preserves the MVP history. Explicit subsequent user
-decisions take precedence. Record resolved ambiguities.
-The user additionally requires ALL repository documentation and source-code
-comments to be in English when work is complete. Write new documentation and
-comments in English now; translate existing Russian docs in the final stage,
-including the specification, stage reports, README and delivery log. Preserve
-product UI localization in RU/ES; locale strings are not code comments.
+three-digit column arithmetic and exact long division, with RU/ES, local
+IndexedDB storage and GitHub Pages deployment. No backend or accounts. The
+1.1 multiplication baseline is in `docs/product/REQUIREMENTS-1.1.md`.
+The addition, subtraction and division requirements extend that baseline.
+The original specification preserves the MVP history. Explicit subsequent
+user decisions take precedence. Record resolved ambiguities.
+Keep all repository documentation and source-code comments in English,
+including the specification, stage reports, README and delivery records.
+Keep the product UI localized in RU and ES.
 
 ## Stage coordination
 
@@ -67,8 +108,9 @@ unless explicitly asked. Do not create extra stage chats from a worker chat.
 Each stage must leave a handoff with changed files, executed checks, results,
 known limitations, and outstanding acceptance criteria in `docs/stages/`.
 The coordinator records actual chat IDs and acceptance evidence in the
-current release's delivery record. `docs/DELIVERY-COLUMN-ARITHMETIC.md`
-records 1.2; `docs/DELIVERY-1.1.md` and `docs/DELIVERY.md` preserve earlier history.
+release's delivery record. `docs/DELIVERY-LONG-DIVISION.md` records 1.3.
+`docs/DELIVERY-COLUMN-ARITHMETIC.md`, `docs/DELIVERY-1.1.md` and
+`docs/DELIVERY.md` preserve earlier history.
 Never represent planned, unexecuted, simulated, or device-only checks as passed.
 
 ## Engineering and verification

@@ -1,10 +1,11 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import { columnRoutes, replaceRoute, resolveRoute, routeHref, useHash, type AppMode } from "./router";
+import { columnRoutes, replaceRoute, resolveRoute, routeHref, useHash, type AppMode, type NotebookOperation } from "./router";
 import { ChildShell, ParentShell } from "./ModeShells";
 import { ParentPinDialog } from "../features/settings/ParentPinDialog";
-import type { ColumnOperation } from "../engine/column/arithmetic";
 import { ColumnRepository } from "../database/columnRepository";
 import { ColumnController } from "../features/column/ColumnController";
+import { DivisionRepository } from "../database/divisionRepository";
+import { DivisionController } from "../features/division/DivisionController";
 
 interface GateRequest {
   destination: string;
@@ -16,7 +17,7 @@ export function App() {
   const [gate, setGate] = useState<GateRequest | null>(null);
   const gateRequest = useRef<GateRequest | null>(null);
   const childDestination = useRef(routeHref("child", "home"));
-  const columnEntry = useRef<ColumnOperation | null>(null);
+  const columnEntry = useRef<NotebookOperation | null>(null);
   const [columns] = useState(() => {
     const repository = new ColumnRepository();
     return {
@@ -25,9 +26,13 @@ export function App() {
       subtraction: new ColumnController("subtraction", repository, crypto.randomUUID()),
     };
   });
+  const [division] = useState(() => {
+    const repository = new DivisionRepository();
+    return { repository, controller: new DivisionController(repository, crypto.randomUUID()) };
+  });
   const hash = useHash();
   const { screen, targetPair, parentDestination } = resolveRoute(hash, mode);
-  const takeColumnEntry = useCallback((operation: ColumnOperation) => {
+  const takeColumnEntry = useCallback((operation: NotebookOperation) => {
     const matches = columnEntry.current === operation;
     columnEntry.current = null;
     return matches;
@@ -73,7 +78,7 @@ export function App() {
 
   return (
     <>
-      <ChildShell screen={screen} targetPair={targetPair} covered={gate !== null} columns={columns}
+      <ChildShell screen={screen} targetPair={targetPair} covered={gate !== null} columns={columns} division={division}
         chooseColumn={(operation) => {
           columnEntry.current = operation;
           window.location.hash = routeHref("child", columnRoutes[operation]);
@@ -81,6 +86,7 @@ export function App() {
         takeColumnEntry={takeColumnEntry}
         onSwitchMode={() => {
           columnEntry.current = null;
+          if (screen === columnRoutes.division) void division.controller.pause();
           const request = { destination: parentDestination ?? routeHref("parent", "home"), hash };
           gateRequest.current = request;
           setGate(request);

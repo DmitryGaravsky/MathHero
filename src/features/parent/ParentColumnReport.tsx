@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useApp } from "../../app/AppContext";
 import { useMetricFormat } from "../../app/useMetricFormat";
-import { columnReportRoutes, routeHref } from "../../app/router";
 import { PageHeading } from "../../components/ui/PageHeading";
 import { columnTimingLimit, readColumnOverview, readColumnTiming } from "../../database/columnParentRead";
 import { useParentRead } from "../../database/useParentRead";
@@ -11,6 +10,7 @@ import { ColumnProofDetails } from "./ColumnProofDetails";
 import { useColumnReportFormat } from "./useColumnReportFormat";
 import { ParentColumnHistory } from "./ParentColumnHistory";
 import { ParentReadStatus } from "./ParentReadStatus";
+import { ParentNotebookOperations } from "./ParentModules";
 
 const skillMessages = {
   "no-carry": "columnSkillNoCarry",
@@ -114,11 +114,7 @@ export function ParentColumnReport({ operation }: { operation: ColumnOperation }
   const query = useParentRead(readColumnOverview, operation);
   return <>
     <PageHeading title={t("columnReportHeading", { operation: t(operationMessages[operation]) })} />
-    <nav className="report-links" aria-label={t("columnChooseOperation")}>
-      {(["addition", "subtraction"] as const).map((choice) =>
-        <a className="button secondary" key={choice} href={routeHref("parent", columnReportRoutes[choice])} tabIndex={0}
-          aria-current={operation === choice ? "page" : undefined}>{t(operationMessages[choice])}</a>)}
-    </nav>
+    <ParentNotebookOperations operation={operation} />
     {query?.data ? <>
       <ColumnTotals results={query.data.results} />
       <ColumnSkills skills={query.data.skills} />
