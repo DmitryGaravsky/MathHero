@@ -5,6 +5,15 @@ Local verification of MathHero 1.3.0 on 29 November 2026 (Europe/Paris), on
 `0c129e06660a314b2543b5b253f13fef47c35d9c`. This record describes the release
 candidate built and checked locally.
 
+Coordinator acceptance: 29 November 2026 after independent
+[full Linux CI](https://github.com/DmitryGaravsky/MathHero/actions/runs/46293648973)
+passed at `c4d84bf82fddbb15edb4456a9ad3d07bd6ac4e72`: 153 unit tests,
+386 browser scenarios with normal tracing, 12 PWA checks and 18 native
+upgrade checks, with six intentional duplicate skips. [PR #18](https://github.com/DmitryGaravsky/MathHero/pull/18)
+merged into integration as `70364eb8f61c92e43552de548a26c34e4c7b3573`.
+The local Windows findings below remain dated evidence; the full local
+matrix is not represented as a pass.
+
 ## Changed files
 
 | Paths | Change |

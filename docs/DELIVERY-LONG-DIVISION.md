@@ -30,7 +30,7 @@ apply only to their respective releases.
 | 2 | Additive persistence, ownership and backup compatibility | `01a22703-e973-72d2-9440-f97990b436f6` | Accepted; [PR #15](https://github.com/DmitryGaravsky/MathHero/pull/15) merged |
 | 3 | Child notebook UI, input, lifecycle and offline resume | `01a22729-75f5-7bb3-be99-7f525e895859` | Accepted; [PR #16](https://github.com/DmitryGaravsky/MathHero/pull/16) merged |
 | 4 | Parent reporting, evidence presentation and accessibility | `01a22760-beb9-7e70-a02b-69d0c6c57b7e` | Accepted; [PR #17](https://github.com/DmitryGaravsky/MathHero/pull/17) merged |
-| 5 | Release documentation, native upgrades and complete regression | `01a22856-a757-73a3-885e-3c80b82fa2a4` | Local review complete; full Linux CI required |
+| 5 | Release documentation, native upgrades and complete regression | `01a22856-a757-73a3-885e-3c80b82fa2a4` | Accepted; [PR #18](https://github.com/DmitryGaravsky/MathHero/pull/18) merged |
 
 Each stage has its own Sol chat and handoff under `docs/stages/`. The coordinator
 reviews changes, requests corrections, runs relevant checks and merges the stage
@@ -158,8 +158,19 @@ navigation with tracing enabled. The original cases passed with tracing
 disabled. An experimental click handler did not resolve all traced cases
 and was removed. Production JS and CSS remain byte-identical to the accepted
 stage 4 build. This is an unresolved Windows traced-WebKit testing boundary,
-not a claim that the full local matrix passed. Full Linux PR CI with normal
-tracing is required before integration acceptance.
+not a claim that the full local matrix passed. Independent
+[full Linux CI](https://github.com/DmitryGaravsky/MathHero/actions/runs/46293648973)
+passed against `c4d84bf82fddbb15edb4456a9ad3d07bd6ac4e72`: 153 unit tests,
+386 browser scenarios with normal tracing, 12 PWA checks and 18 native
+upgrade checks. Six duplicate diagnosis cases were intentionally skipped.
+The coordinator accepted the stage and integrated it as
+`70364eb8f61c92e43552de548a26c34e4c7b3573`.
+
+All five engineering stages have coordinator acceptance. The complete
+1.3.0 release contains the reviewed implementation, compatibility checks,
+English documentation and separately pending physical-device checklist.
+The release PR and its checks are available in
+[GitHub pull requests](https://github.com/DmitryGaravsky/MathHero/pulls?q=is%3Apr+%22Release+MathHero+1.3.0%22).
 
 Automated scenarios cover 648/3, 156/3, 816/4, 840/4 and correction of 100/4,
 zero versus blank, first-block selection, brought-down digits, frozen
