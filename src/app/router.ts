@@ -23,15 +23,17 @@ export type NotebookOperation = ColumnOperation | "division";
 export const columnRoutes = {
   addition: "column-addition", subtraction: "column-subtraction", division: "column-division",
 } as const satisfies Record<NotebookOperation, string>;
-export const columnReportRoutes = { addition: "column-addition-report", subtraction: "column-subtraction-report" } as const satisfies
-  Record<ColumnOperation, string>;
+export const columnReportRoutes = {
+  addition: "column-addition-report", subtraction: "column-subtraction-report", division: "column-division-report",
+} as const satisfies Record<NotebookOperation, string>;
 const routes = [...parentNavigation, ...childNavigation, "diagnostic", "weak", "columns",
   ...Object.values(columnRoutes), ...Object.values(columnReportRoutes)] as const;
 export type Route = (typeof routes)[number];
 
-export function reportOperation(screen: Route): ColumnOperation | undefined {
+export function reportOperation(screen: Route): NotebookOperation | undefined {
   if (screen === columnReportRoutes.addition) return "addition";
   if (screen === columnReportRoutes.subtraction) return "subtraction";
+  if (screen === columnReportRoutes.division) return "division";
 }
 
 export function resolveRoute(hash: string, mode: AppMode) {

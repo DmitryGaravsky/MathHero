@@ -20,6 +20,7 @@ import { ParentHistory } from "../features/parent/ParentHistory";
 import { ParentWeakSpots } from "../features/parent/ParentWeakSpots";
 import { ParentReadStatus } from "../features/parent/ParentReadStatus";
 import { ParentColumnReport } from "../features/parent/ParentColumnReport";
+import { ParentDivisionReport } from "../features/parent/ParentDivisionReport";
 import { ParentModules } from "../features/parent/ParentModules";
 import { Training } from "../features/training/Training";
 import { reportOperation, type AppMode, type NotebookOperation, type Route } from "./router";
@@ -94,7 +95,8 @@ export function ParentShell(props: ModeShellProps) {
       content = <AchievementsPage />;
       break;
     default:
-      content = operation ? <ParentColumnReport key={operation} operation={operation} /> : <ParentSummary />;
+      content = operation === "division" ? <ParentDivisionReport /> :
+        operation ? <ParentColumnReport key={operation} operation={operation} /> : <ParentSummary />;
   }
   return <AppShell mode="parent" {...props}>
     <ParentModules operation={operation} settings={screen === "settings"} />

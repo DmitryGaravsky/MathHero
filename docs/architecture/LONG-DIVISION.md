@@ -123,7 +123,8 @@ The catalogue has 2,545 pairs. Search is bounded to the eligible pools. An
 exhausted slot can use a previously seen pair once per session.
 
 Every issued pair enters the seen set, including on skip or early finish.
-Feature tags can overlap, so aggregate whole-example totals from the examples.
+The two starting-block tags partition the issued examples. The other feature
+tags can overlap with either starting-block tag and with each other.
 Feature rows keep counts, latest exposure, up to four fresh known outcomes,
 two supporting solutions and current retained proof. A miss clears support
 and retained proof for its features on the first failed check. Partial passes,
@@ -204,6 +205,49 @@ reserves space left of hundreds for a two-digit incorrect entry. The soft
 working-place band and first-block bracket derive from draft selection and
 phase and preserve independent credit. The form shares the app's numeric keypad
 and supports physical keyboard entry, erase and checking from the field.
+
+## Parent report
+
+Division uses `#parent/column-division-report` in the existing notebook
+operation navigation. The existing PIN guard protects both named and bare
+report links. Exiting parent mode returns to the remembered child route,
+where the division controller presents the persisted exercise for resume.
+
+The overview reads five rows by feature key from `divisionProgress`. It
+combines only the one-digit-start and two-digit-start rows for whole-example
+totals. Known results are first-pass completions plus examples with a first
+miss, and accuracy is first-pass completions divided by known results.
+Open examples include first misses as well as pending results. The pending
+open count excludes skipped and ended-early examples, whose final statuses
+are shown separately. Help counts any example with an opened hint, and can
+overlap with either a first-pass completion or a corrected completion.
+Each feature has its own counts and current support days. Observed mismatches
+are the first mismatched fields of fresh known outcomes in the policy window.
+
+Opening current proof reads the feature and its supporting final-check keys.
+It shows the supporting days for that review separately from the latest
+current support days. History pages by decreasing session start sequence
+with a cursor, eight sessions and one lookahead. An opened session reads
+checks and journal events by session ID, orders them by commit sequence, and
+shows entered values, hint opens, bring-downs, retries and recorded phases.
+The session sums the cumulative duration of each example once, including a
+saved time checkpoint when present.
+
+Historical proof opens separately for an eligible independent fresh review.
+The read model walks older session snapshots in indexed batches, stopping
+at the preceding first miss for each requested feature or the beginning
+of history. It loads the final check for each relevant independent fresh
+completion. The finite pair catalogue bounds those candidates. The engine's
+support transition rebuilds the proof using the recorded time zone, day,
+session and review at issuance. A later first miss clears current support and
+proof while the prior review remains an observation at its recorded date.
+This reconstruction runs only for an explicitly opened historical review.
+
+The active-time disclosure samples the latest 24 sessions and includes only
+whole independent completions. Groups use starting-block length and the
+positions of quotient zeros, nonzero intermediate remainders and two-digit
+products. Displayed medians describe comparable work with one decimal place
+of seconds. Stored durations retain their original precision.
 
 ## Backup format and replacement scope
 

@@ -245,6 +245,37 @@
 .column-history-pages {
   margin-top: 12px;
 }
+.division-report-counts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.division-report-counts > div {
+  overflow-wrap: anywhere;
+}
+.division-report-counts small {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.division-outcome-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+.division-outcome-counts > div {
+  border-top: 1px solid var(--line);
+  padding-block: 8px;
+}
+.division-outcome-counts dd {
+  font-weight: 700;
+  margin: 2px 0 0;
+}
+.division-field-observations {
+  padding-inline-start: 1.25rem;
+}
+.division-review-proof {
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: 12px;
+  margin-block: 8px;
+}
 @media (max-width: 480px) {
   .parent-module-links {
     display: grid;
@@ -252,6 +283,14 @@
   }
   .parent-module-links .button {
     font-size: 0.92rem;
+    padding-inline: 8px;
+  }
+  .division-report-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .parent-notebook-operations .button {
+    flex: 1 0 auto;
     padding-inline: 8px;
   }
 }

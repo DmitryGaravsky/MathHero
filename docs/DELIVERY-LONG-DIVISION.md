@@ -24,8 +24,8 @@ No 1.3 artifact or physical-device check is claimed by this preparation record.
 | --- | --- | --- | --- |
 | 1 | Pure arithmetic, draft/session, generation and evidence replay | `01a226ea-57df-77c2-ad07-3f56e6360eb0` | Accepted; [PR #14](https://github.com/DmitryGaravsky/MathHero/pull/14) merged |
 | 2 | Additive persistence, ownership and backup compatibility | `01a22703-e973-72d2-9440-f97990b436f6` | Accepted; [PR #15](https://github.com/DmitryGaravsky/MathHero/pull/15) merged |
-| 3 | Child notebook UI, input, lifecycle and offline resume | `01a22729-75f5-7bb3-be99-7f525e895859` | [PR #16](https://github.com/DmitryGaravsky/MathHero/pull/16); CI correction in progress |
-| 4 | Parent reporting, evidence presentation and accessibility | Not started | Pending |
+| 3 | Child notebook UI, input, lifecycle and offline resume | `01a22729-75f5-7bb3-be99-7f525e895859` | Accepted; [PR #16](https://github.com/DmitryGaravsky/MathHero/pull/16) merged |
+| 4 | Parent reporting, evidence presentation and accessibility | `01a22760-beb9-7e70-a02b-69d0c6c57b7e` | Local review accepted; integration CI pending |
 | 5 | Release documentation, native upgrades and complete regression | Not started | Pending |
 
 Each stage has its own Sol chat and handoff under `docs/stages/`. The coordinator
@@ -96,7 +96,27 @@ The coordinator returned the stage for correction. Wider-font local reproduction
 isolated the parent-mode button in the compact header. The corrected header
 passed eight targeted browser scenarios, including the 320 px regression and
 both iPhone 13 browser viewport sizes. The coordinator inspected its wider-font
-capture. Lint, typecheck and build passed again; Linux CI confirmation is pending.
+capture and the iPhone 13 landscape browser capture. Lint, typecheck and build
+passed again. Corrected [full CI](https://github.com/DmitryGaravsky/MathHero/actions/runs/46263733867)
+passed against `ca0d85dbde17f5041a3c1b5a3626ac0a59275307`: 147 unit tests,
+362 browser scenarios, 12 PWA checks and 16 native upgrade checks. Six intentional
+diagnostic duplicates were skipped. The stage was accepted and merged into
+integration as `e1fbf0a4de79a7860ba42eb8049d6aefbaed49e7`.
+
+### Stage 4 review — 29 November 2026
+
+The coordinator reviewed whole-example totals from the two exclusive start
+groups, the five-row overview query, indexed session paging, lazy historical
+proof reconstruction and cumulative example timing. Review requested the
+existing one-decimal time display and additional reset-boundary coverage for
+historical proof. Both corrections passed. Visual review requested whole-word
+operation links on narrow screens and accepted the corrected layout. The
+coordinator inspected tablet light totals, narrow dark Russian navigation,
+historical proof after a miss and the final Russian current-proof capture.
+Local lint, typecheck and build passed with 153 unit tests. The affected browser
+matrices passed 72 initial and 64 later scenarios; eight proof scenarios passed
+again on the final punctuation-corrected build. See [the stage handoff](stages/division-04-parent.md)
+for exact candidate builds and commands. Full integration CI is pending.
 
 Required examples include 648/3, 156/3, 816/4, 840/4 and correction of 100/4.
 Exhaustive arithmetic reconstruction covers all supported exact operand pairs.
