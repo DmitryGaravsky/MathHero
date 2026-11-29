@@ -2,7 +2,10 @@
 
 Implemented locally on 29 November 2026 in `codex/division-03-child`.
 The stage candidate reports application version `1.2.0`, Dexie schema 6
-and backup format 4. Coordinator local review is accepted; integration CI is pending.
+and backup format 4. Coordinator acceptance is complete. [PR #16](https://github.com/DmitryGaravsky/MathHero/pull/16)
+was merged into the release integration branch after corrected [CI](https://github.com/DmitryGaravsky/MathHero/actions/runs/46263733867)
+passed 147 unit tests, 362 browser scenarios, 12 PWA checks and 16 native upgrade
+checks, with six intentional diagnostic duplicates skipped.
 
 ## Changed files
 
@@ -117,8 +120,8 @@ Inspected correction captures are under
 `test-results/division-overflow-after/divisionExperience-816-4-k-6faf2-and-full-backup-replacement-webkit-phone-portrait/`
 relative to the checkout. See `816-header-320-wide-font-ru.png`,
 `816-final-entry-iphone-13-portrait-ru.png` and
-`816-final-entry-iphone-13-landscape-ru.png`. The corrected candidate awaits
-Linux CI confirmation.
+`816-final-entry-iphone-13-landscape-ru.png`. The corrected candidate passed
+Linux CI against `ca0d85dbde17f5041a3c1b5a3626ac0a59275307` before integration.
 
 ## Outstanding acceptance
 

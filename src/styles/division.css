@@ -222,7 +222,7 @@ button.division-entry {
   }
 }
 @media (max-width: 420px) {
-  .app-shell[data-screen="column-division"] {
+  .app-shell:is([data-screen="column-division"], [data-screen="column-division-report"]) {
     padding-inline: max(10px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   }
   .app-shell main:has(.division-card) {
@@ -233,23 +233,23 @@ button.division-entry {
   }
 }
 @media (max-width: 380px) {
-  .app-shell[data-screen="column-division"] .app-header {
+  .app-shell:is([data-screen="column-division"], [data-screen="column-division-report"]) .app-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     gap: 4px;
   }
-  .app-shell[data-screen="column-division"] .brand {
+  .app-shell:is([data-screen="column-division"], [data-screen="column-division-report"]) .brand {
     min-inline-size: 0;
     gap: 5px;
     font-size: 1.125rem;
     overflow-wrap: anywhere;
   }
-  .app-shell[data-screen="column-division"] .brand-icon {
+  .app-shell:is([data-screen="column-division"], [data-screen="column-division-report"]) .brand-icon {
     width: 30px;
     height: 30px;
     flex: none;
   }
-  .app-shell[data-screen="column-division"] .mode-switch {
+  .app-shell:is([data-screen="column-division"], [data-screen="column-division-report"]) .mode-switch {
     min-inline-size: 0;
     padding-inline: 4px;
     overflow-wrap: anywhere;
