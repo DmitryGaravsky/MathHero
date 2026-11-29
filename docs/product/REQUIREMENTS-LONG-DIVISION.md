@@ -4,6 +4,8 @@ Prepared on 29 November 2026 from design chat `01a226e2-a181-79a2-bab6-57be91231
 
 ## User decisions
 
+- On 29 November 2026 the user approved a soft highlight for the current working column, enabled by default in MathHero 1.3 long division. The band runs from the active dividend place down to the current working row. The input field retains its own outline. The band follows the child's selection or bring-down, clears when the example is solved, and preserves eligibility for independent credit.
+
 - Practice three-digit dividends divided by a single nonzero digit. Use the school corner layout shown in the discussion, with the dividend on the left, divisor at upper right and quotient immediately below the divisor.
 - The child knows the algorithm and writes the intermediate calculations at school. Open directly on an independent exercise.
 - Use exact division for this scope. Intermediate remainders occur during ordinary exact division. The final remainder must be zero. Decimal quotients and exercises with a nonzero final remainder are outside this scope.
@@ -24,6 +26,7 @@ Prepared on 29 November 2026 from design chat `01a226e2-a181-79a2-bab6-57be91231
 
 | Example | Observable result |
 | --- | --- |
+| Working column in 816 ÷ 4 | With default settings, bringing down 1 highlights the tens column and leaves the tens cell of the quotient empty for the child's entry. Checking that step keeps the band on tens until the child brings down 6. The band then follows the units column while the full 16 stays legible. The completed example shows 204 with the band cleared. Verify in both light and dark themes and confirm that these actions record no hint. |
 | 648 ÷ 3 | Enter quotient digits 2, 1, 6. After subtracting 3 from 4, bring down 8 next to the remaining 1 to obtain 18. |
 | 156 ÷ 3 | The first digit 1 is too small. Include 5 to start with 15. Enter 5 and 2 in the quotient to obtain 52. |
 | 816 ÷ 4 | Start with 8. Enter quotient digit 2, subtract 8 and write 0. Bring down 1, leave the tens cell empty until the child enters 0, subtract 0 and write 1. Bring down 6 beside that 1 to make 16. Enter 4, subtract 16, write 0 and finish with 204. |

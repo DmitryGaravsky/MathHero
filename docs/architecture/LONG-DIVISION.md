@@ -1,0 +1,166 @@
+# Long division engine and storage contract
+
+The MathHero 1.3 candidate has a pure TypeScript division engine under
+`src/engine/division/`. The [product requirements](../product/REQUIREMENTS-LONG-DIVISION.md)
+define the scope. Session schema 1 and selection policy 1 are versioned separately
+from column addition and subtraction and from multiplication.
+
+## Arithmetic and notebook
+
+`DivisionExercise` accepts exact pairs with dividends 100–999 and divisors 1–9.
+`divisionPairId` returns the ordered pair in `dividend/divisor` form. Dividend
+places are zero-based from left to right. Place `0` is hundreds, `1` is tens,
+and `2` is units. `divisionWork` computes the shortest valid block and each
+row's partial dividend, quotient digit, product and remainder. The corner
+view can place the quotient in a separate row below the divisor, omit the
+unused leading position and align subtraction entries to their dividend place.
+
+The first row opens with a single selected dividend digit and a blank quotient.
+The child may select the one- or two-digit prefix before checking. A check
+evaluates the chosen prefix before the numeric fields. An overly short or long
+prefix remains selected until the child changes it. The engine never fills in
+the shortest prefix on a miss. After a passed row, the exact next source digit
+must be brought down by a journaled action. `divisionRow` derives the visible
+partial dividend from the checked previous remainder and the source digit. Use
+`activeDivisionPlace` for the default soft highlight. It keeps the previous
+place through the bring-down phase and clears on the final correct check.
+
+The current row has `quotient: number | null`, decimal digit strings for
+`product` and `remainder`, three optional marks and an active field. `null` and
+`""` are blanks. A zero step requires three explicit entries, including the
+quotient and the product zero. Product and remainder accept up to two digits
+and compare numerically, so leading zeros remain visible if entered. The
+remainder's capacity lets the child submit an incorrect two-digit value for
+feedback. The marks belong to their current row and dividend positions, and
+passed rows preserve them with the rest of the submitted work.
+
+`editDivisionInput` handles field selection, digit entry, erase and marks. A
+fresh selection or retry replaces an existing value on the first keystroke.
+`appendDigit` preserves whether a second decimal digit can be appended after
+a first digit or after erasing back to one digit. Entering the quotient moves
+to the product. Entering the second product digit moves to the remainder.
+Neither focus change uses the expected answer. Allow checking once any numeric
+entry is present. The first mismatched entry, including a missing entry, is
+reported in the order quotient, product, remainder after the prefix check.
+
+## Session and journal
+
+There is one open division session. The session has an ID, uint32 seed,
+recorded time zone, raw start timestamp, start sequence, up to four issued
+examples, and an open draft or an end record. `examples.at(-1)` is the current
+example while `draft` is present. Examples keep their raw issue time, selection,
+outcome, first miss, final check ID, hint exposure and cumulative active time.
+Drafts keep the current input, passed rows, the current brought-down source
+place, checks in the current row and feedback. The passed rows keep the actual
+input as well as the place and check ID.
+
+| Action | Effect |
+| --- | --- |
+| `start` | Issues an ordinary exact problem with a blank independent draft. |
+| `check` | Captures the entry and time. A miss freezes the row. A correct nonfinal check freezes that row and waits for bring-down. A correct final check commits the solve and freezes final feedback. |
+| `retry` | Explicitly exits incorrect feedback and focuses the reported field or first-block selection. It keeps all submitted values and marks. |
+| `bring-down` | Consumes the next dividend place only during the bring-down phase. It keeps the previous work and opens a blank row. |
+| `hint` | Captures the current unsolved row and sets sticky help for that example. Repeat opens can be recorded without counting an extra helped exercise. |
+| `advance` | Consumes final correct feedback. It issues a new example or closes the session after the fourth. |
+| `skip` | Records an unsolved example as skipped and consumes its slot. It issues the next example or closes after the fourth. |
+| `finish` | Ends deliberately. The current unsolved example is marked ended early. A solved example keeps its outcome, and a finish after the fourth solve closes normally. |
+
+A hint must be committed before rendering the explanation. `divisionWork`
+provides the explanation data at index `draft.passed.length` during answering
+or incorrect feedback. Keep the expanded hint panel in view state. The cue,
+manual marks and bring-down produce no hint entry. Hint exposure remains sticky
+through retry and subsequent rows of the same example.
+
+Check numbers begin at 1 per row. Example ordinals and step indices begin at
+0. Check IDs are `${sessionId}:${ordinal}:${stepIndex}:${checkNumber}`. Checks
+store commit sequence, raw and effective time, local day, cumulative active
+milliseconds, the submitted input, place, hint exposure and mismatch. Step
+numbers and the prior attempt IDs remain stable on retry, checkpoint and replay.
+
+`checkpointDivisionDraft` accepts only editable input and nondecreasing time.
+In bring-down it accepts a time-only checkpoint. Feedback permits only the
+same input and time. A controller resumes from the saved snapshot and leaves
+restored final feedback waiting for deliberate continuation. It can schedule
+brief feedback and dispatch `advance` for a live final check while visible and
+owned. A delayed callback should target the exact revision that produced it.
+
+## Time and evidence
+
+Inject wall time into journal entries and a monotonic clock into
+`DivisionActiveTimer`. Record accumulated milliseconds per example. Count only
+visible answering and deliberate bring-down. Pause the timer for hidden or
+covered practice, explicit pause, hint display and either feedback phase.
+Persist the elapsed duration and create a new clock origin on restore. The
+timer keeps its value on a repeated or backwards sample. A backwards wall
+timestamp stays in history, while the journal cursor's effective time remains
+at the highest committed timestamp. An example that observes a backwards wall
+timestamp from issuance through completion cannot add dated support.
+
+`firstCheck` is pending after any number of passed rows until the example is
+solved. The first failed row check permanently establishes a whole-example
+miss. The final success without earlier misses establishes a first-pass
+success, even if helped. `status` records whether the example is open, solved,
+skipped or ended early. A closed unsolved example can retain a known miss.
+`summarizeDivisionExamples` counts pending only for open examples whose
+first-check outcomes are still unknown. Use `firstPass + firstMiss` as the
+accuracy denominator when greater than zero. Independent means solved on the
+first check of each row with no hint. Corrected means solved after a miss and
+can overlap with helped. Parent timing can compare independent examples with
+similar work from `divisionWork`. Times provide no speed credit or reward.
+
+The pool and selection order are deterministic from the seed, ordinal,
+prior exposures and seen pairs. In a full session, slot 1 opens with a
+one-digit start and no quotient zeros. Slot 3 guarantees a two-digit start if
+the preceding slots lacked one. Slot 4 guarantees a quotient-zero problem if
+one has yet to appear. The second slot can include division by 1 on one of eight
+seeds when no due review or missed feature needs attention. Remaining choices
+prioritize due reviews, recent misses, unseen features and least recent
+practice. After a miss, the selector prefers a fresh separator outside the
+example's most specific feature when the next slot allows one. It can then
+revisit that feature with different operands. Zero features take precedence
+over intermediate remainders and starting block length for this purpose.
+The catalogue has 2,545 pairs. Search is bounded to the eligible pools. An
+exhausted slot can use a previously seen pair once per session.
+
+Every issued pair enters the seen set, including on skip or early finish.
+Feature tags can overlap, so aggregate whole-example totals from the examples.
+Feature rows keep counts, latest exposure, up to four fresh known outcomes,
+two supporting solutions and current retained proof. A miss clears support
+and retained proof for its features on the first failed check. Partial passes,
+helped solutions, corrections and repeated pairs add no support. Retained
+proof needs a further independent fresh solution after two supporting
+solutions on different local days and in different sessions. An issued review
+requires a different session and local day and at least 24 elapsed hours since
+the previous practice. The gap is 72 hours when retained proof is current.
+Local-day checks use both the recorded day and reinterpretation in the current
+time zone. Gaps apply before issuance, so waiting on an issued example cannot
+turn it into a qualifying review. These pilot rules describe observed delayed
+performance and carry no multiplication mastery or achievement effects.
+
+## Persistence integration
+
+`applyDivisionEvent` takes a previously validated snapshot, open session ID,
+cursor, feature progress and seen-pair membership. It returns a new snapshot,
+cursor, optional check, optional issued selection and changed feature rows.
+Commit these and the event together. The repository owns ID uniqueness, the
+generation/owner/revision token, one-open-session lookup and contiguous
+sequence allocation. Check ownership before either a checkpoint or a command,
+including retry, hint, bring-down and scheduled advance. Rotate the generation
+on full replacement so stale tabs and queued callbacks cannot write into it.
+No live transaction needs to scan the journal.
+
+For full restore, `replayDivisionJournal` validates and sorts the division
+journal by sequence, checks legal phases and regenerates sessions, checks,
+feature progress, the open session ID, cursor and seen set. Validate snapshots
+with `validateDivisionSessionSnapshot`, which allows the one currently open
+editable/time tail and verifies all other fields against replay. Compare check
+and progress records exactly with `sameDivisionValue` after matching unique
+keys and verifying complete coverage. Validate every module before a unified
+replacement transaction. Older backups retain their existing scopes, leaving
+division outside their replacement. Ownership is local and never portable.
+
+The v1 event shape, first-block rules, field ordering, catalogue and selection
+priorities are replay contracts. A later policy needs an explicit version
+that keeps policy 1 replayable. Use sequence for history pagination. The
+journal records hint exposure even if no check followed, as well as the last
+captured input on a skipped or ended-early exercise.
