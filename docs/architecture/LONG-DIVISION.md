@@ -170,6 +170,41 @@ no history scans. All repository writes accept an `AbortSignal` and can be
 cancelled up to the native transaction commit. Once a claim commits,
 the controller must use its returned token to release ownership on departure.
 
+## Child practice
+
+The child notebook card opens the shared operation chooser. Choosing Division
+passes a one-use entry intent to the child route. A direct link, reload or
+return from parent mode reads the saved state and presents Start or Resume.
+`App` owns the division repository and controller across route unmounts. The
+hook tracks route, visibility, page transitions and the parent PIN cover.
+
+The controller keeps the rendered input and last committed token separately.
+An edit updates the local view and queues a checkpoint. Edits during a
+checkpoint queue a subsequent write with the latest input. Commands consume the
+last accepted revision. Departure aborts a pending claim or command, drains
+accepted edits, and releases the token with the remaining input and elapsed
+time. A command that has already committed supplies the token for release.
+The Dexie observer compares ownership after queued work. The repository's
+generation, owner and revision check also protects a command that reaches
+storage before an ownership notification.
+
+The timer starts once the matching exercise is visible. Pending checkpoints
+pause timing while leaving the keypad available for rapid entry. Claiming,
+journal writes, hidden or PIN-covered views, hints and feedback pause timing.
+A live nonfinal pass shows brief feedback, then time resumes while waiting
+for the child to tap the next source digit. A live final pass schedules one
+advance tied to the exact owned snapshot. Restored final feedback shows a
+Continue or Summary control. A hint writes its journal event before the
+current step's explanation opens and locks entry until the panel closes.
+
+The corner board projects the current draft and the checked inputs. Each
+brought-down digit is placed beside the preceding written remainder as a
+separate glyph, preserving its alignment and any typed zero. The board
+reserves space left of hundreds for a two-digit incorrect entry. The soft
+working-place band and first-block bracket derive from draft selection and
+phase and preserve independent credit. The form shares the app's numeric keypad
+and supports physical keyboard entry, erase and checking from the field.
+
 ## Backup format and replacement scope
 
 | Backup version | Database schema | Replacement scope |

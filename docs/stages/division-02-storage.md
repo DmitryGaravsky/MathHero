@@ -64,7 +64,9 @@ arithmetic practice.
 ## Outstanding acceptance
 
 - Coordinator source and contract review accepted on 29 November 2026;
-  stage PR CI remains the integration gate.
+  [PR #15](https://github.com/DmitryGaravsky/MathHero/pull/15) passed
+  [full CI](https://github.com/DmitryGaravsky/MathHero/actions/runs/46258631225)
+  and was merged into the integration branch before stage 3 began.
 - Stage 3 owns the child notebook and its command queue, visibility-aware
   timer and offline resume. Preserve the current token through the queue,
   journal help before opening the panel, cancel pending claims on departure,

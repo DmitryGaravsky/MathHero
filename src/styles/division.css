@@ -1,0 +1,305 @@
+.division-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 12px;
+}
+.app-shell .division-card {
+  padding: clamp(8px, 2vw, 22px);
+}
+.division-form {
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  gap: 8px 20px;
+}
+.division-notebook {
+  --square: clamp(32px, 10vw, 44px);
+  --paper: var(--input-surface);
+  --ruling: color-mix(in srgb, var(--line) 74%, transparent);
+  display: grid;
+  grid-template-columns: 16px repeat(7, var(--square));
+  grid-auto-rows: var(--square);
+  isolation: isolate;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--ruling) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ruling) 1px, transparent 1px);
+  background-size: var(--square) var(--square);
+  background-position: 22px 6px;
+  font-size: clamp(1.375rem, 5vw, 1.85rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.division-guide {
+  z-index: -1;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border-top: 2px solid color-mix(in srgb, var(--accent) 70%, var(--paper));
+  border-radius: 5px;
+  pointer-events: none;
+}
+.division-bracket {
+  grid-area: 1 / 3 / 2 / 5;
+  align-self: end;
+  height: 5px;
+  margin: 0 3px 2px;
+  border: solid var(--ink);
+  border-width: 0 1px 1px;
+  z-index: 2;
+  pointer-events: none;
+}
+.division-notebook button {
+  opacity: 1;
+  color: inherit;
+  border: 0;
+  padding: 0;
+}
+.division-notebook button:focus-visible {
+  outline-offset: -3px;
+}
+.division-source,
+.division-minus,
+.division-divisor,
+.division-value > span {
+  display: grid;
+  place-items: center;
+}
+button.division-source {
+  background: transparent;
+  border-radius: 5px;
+}
+button.division-source:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--control);
+}
+.division-divisor {
+  grid-area: 1 / 6 / 2 / 9;
+  justify-content: start;
+  padding-inline-start: calc(var(--square) / 3);
+  border-left: 2px solid var(--control);
+  border-bottom: 2px solid var(--control);
+}
+.division-quotient {
+  display: grid;
+  grid-area: 2 / 6 / 3 / 9;
+  grid-template-columns: repeat(3, var(--square));
+}
+.division-quotient > div,
+.division-step {
+  display: contents;
+}
+.division-value {
+  display: flex;
+  justify-content: end;
+}
+.division-value > span {
+  width: var(--square);
+}
+button.division-entry {
+  position: relative;
+  background: transparent;
+}
+.division-entry::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(var(--square) * var(--entry-digits));
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--control);
+  pointer-events: none;
+}
+.division-entry[aria-current]::before {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.division-notebook button.division-entry:focus-visible {
+  outline: 0;
+}
+.division-entry:focus-visible::before {
+  box-shadow: inset 0 0 0 3px var(--focus);
+}
+.division-notebook button[data-mismatch="true"] {
+  background: var(--error-surface);
+  color: var(--error-ink);
+  box-shadow: inset 0 0 0 2px var(--error-ink);
+}
+.division-rule {
+  align-self: end;
+  border-bottom: 2px solid var(--control);
+  pointer-events: none;
+}
+.division-note {
+  z-index: 1;
+  place-self: start end;
+  margin: 1px 3px;
+  color: var(--accent);
+  font-size: .8rem;
+  pointer-events: none;
+}
+.division-minus {
+  z-index: 1;
+  pointer-events: none;
+  color: var(--muted);
+  font-size: .8em;
+}
+.division-controls {
+  width: min(100%, 340px);
+}
+.division-status {
+  margin: 0 0 6px;
+  min-height: 1.4em;
+  font-size: .875rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+.division-status[data-correct="true"] {
+  color: var(--success-ink);
+  font-weight: 750;
+}
+.division-status[data-incorrect="true"] {
+  color: var(--error-ink);
+}
+.division-controls .keypad {
+  gap: 5px;
+}
+.app-shell .division-controls .keypad button {
+  height: 46px;
+  min-height: 44px;
+}
+.division-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 6px;
+}
+.division-tools .button,
+.division-notes summary,
+.division-notes button {
+  min-height: 44px;
+}
+.division-notes summary {
+  display: list-item;
+  align-content: center;
+  color: var(--accent);
+  cursor: pointer;
+  padding-inline: 6px;
+}
+.division-notes[open] {
+  flex-basis: 100%;
+}
+.division-notes [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.division-notes button {
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  padding-inline: 8px;
+}
+.division-notes button[aria-pressed="true"] {
+  background: var(--surface-muted);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.division-form .column-explanation {
+  width: 100%;
+}
+@media (min-width: 701px), (orientation: landscape) and (min-width: 560px) {
+  .division-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .division-controls {
+    position: sticky;
+    top: 8px;
+  }
+}
+@media (max-width: 420px) {
+  .app-shell[data-screen="column-division"] {
+    padding-inline: max(10px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  }
+  .app-shell main:has(.division-card) {
+    padding-top: 4px;
+  }
+  .division-heading .column-practice-title {
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 380px) {
+  .app-shell[data-screen="column-division"] .app-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 4px;
+  }
+  .app-shell[data-screen="column-division"] .brand {
+    min-inline-size: 0;
+    gap: 5px;
+    font-size: 1.125rem;
+    overflow-wrap: anywhere;
+  }
+  .app-shell[data-screen="column-division"] .brand-icon {
+    width: 30px;
+    height: 30px;
+    flex: none;
+  }
+  .app-shell[data-screen="column-division"] .mode-switch {
+    min-inline-size: 0;
+    padding-inline: 4px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 700px) and (max-height: 740px) {
+  .app-shell[data-screen="column-division"]:has(.division-card) {
+    padding-bottom: 0;
+  }
+  .app-shell[data-screen="column-division"]:has(.division-card) .navigation {
+    position: static;
+    border: 0;
+    padding-block: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .app-shell[data-screen="column-division"]:has(.division-card) .app-header {
+    height: 66px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .app-shell[data-screen="column-division"]:has(.division-card) .app-header {
+    height: 54px;
+  }
+  .app-shell[data-screen="column-division"]:has(.division-card) .navigation {
+    padding-block: 0;
+  }
+  .app-shell[data-screen="column-division"]:has(.division-card) .navigation a {
+    min-height: 44px;
+  }
+  .app-shell main:has(.division-card) {
+    padding-top: 0;
+  }
+  .app-shell .division-card {
+    padding: 8px;
+  }
+  .division-heading .column-practice-title {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+  .division-heading .column-progress {
+    margin-bottom: 4px;
+  }
+  .division-notebook {
+    --square: 34px;
+  }
+}
+@media (max-width: 620px) and (max-height: 550px) and (orientation: landscape) {
+  .division-notebook {
+    --square: 30px;
+    font-size: 1.375rem;
+  }
+}

@@ -45,6 +45,10 @@ Prepared on 29 November 2026 from design chat `01a226e2-a181-79a2-bab6-57be91231
 
 ## Compatibility and verification expectations
 
+- On 29 November 2026 the user identified iPhone 13 as the minimum physical
+  phone target, alongside iPad. Check both orientations. Retain 320 px as a
+  narrow-layout regression check, separate from physical-device acceptance.
+
 - Give division independent resumable records and a pure arithmetic/evidence model. Save all rows, selected first block, consumed places, active field/phase, checked steps, own marks, hint history and cumulative active time together. Retry and stale-tab ownership must not duplicate checks or overwrite newer drafts.
 - Extend IndexedDB additively and include division in a new validated full backup. Import existing v1/v2/v3 backups using their original data scopes; preserve division records outside those scopes. Test upgrading an actual 1.2 database with existing sessions. Keep the device PIN local.
 - Verify mathematical reconstruction for all supported exact operand pairs. Exercise touch, keyboard correction, localization, themes, offline resume, and parent reporting, including incomplete examples. Record browser checks separately from user checks on iPhone/iPad. Prototype navigation is design evidence only.

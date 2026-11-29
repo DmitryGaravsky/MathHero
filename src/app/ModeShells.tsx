@@ -7,6 +7,9 @@ import { ColumnPractice } from "../features/column/ColumnPractice";
 import type { ColumnController } from "../features/column/ColumnController";
 import type { ColumnRepository } from "../database/columnRepository";
 import type { ColumnOperation } from "../engine/column/arithmetic";
+import type { DivisionRepository } from "../database/divisionRepository";
+import type { DivisionController } from "../features/division/DivisionController";
+import { DivisionPractice } from "../features/division/DivisionPractice";
 import { ParentSummary } from "../features/parent/ParentSummary";
 import { MultiplicationMap } from "../features/multiplication/MultiplicationMap";
 import { Settings } from "../features/settings/Settings";
@@ -19,7 +22,7 @@ import { ParentReadStatus } from "../features/parent/ParentReadStatus";
 import { ParentColumnReport } from "../features/parent/ParentColumnReport";
 import { ParentModules } from "../features/parent/ParentModules";
 import { Training } from "../features/training/Training";
-import { reportOperation, type AppMode, type Route } from "./router";
+import { reportOperation, type AppMode, type NotebookOperation, type Route } from "./router";
 
 interface ModeShellProps {
   screen: Route;
@@ -40,17 +43,19 @@ function practice(mode: AppMode, screen: "training" | "weak" | "diagnostic", tar
   );
 }
 
-export function ChildShell({ covered, columns, chooseColumn, takeColumnEntry, ...props }: ModeShellProps & {
+export function ChildShell({ covered, columns, division, chooseColumn, takeColumnEntry, ...props }: ModeShellProps & {
   covered: boolean;
   columns: Record<ColumnOperation, ColumnController> & { repository: ColumnRepository };
-  chooseColumn: (operation: ColumnOperation) => void;
-  takeColumnEntry: (operation: ColumnOperation) => boolean;
+  division: { controller: DivisionController; repository: DivisionRepository };
+  chooseColumn: (operation: NotebookOperation) => void;
+  takeColumnEntry: (operation: NotebookOperation) => boolean;
 }) {
   const { screen, targetPair } = props;
   const operation = screen === "column-addition" ? "addition" : screen === "column-subtraction" ? "subtraction" : null;
   const content = screen === "achievements" ? <ChildAchievements /> :
     screen === "training" || screen === "weak" ? practice("child", screen, targetPair, covered) :
-    screen === "columns" ? <ColumnChooser repository={columns.repository} onChoose={chooseColumn} /> :
+    screen === "columns" ? <ColumnChooser repository={columns.repository} division={division.repository} onChoose={chooseColumn} /> :
+    screen === "column-division" ? <DivisionPractice {...division} covered={covered} takeEntry={takeColumnEntry} /> :
     operation ? <ColumnPractice key={operation} controller={columns[operation]} repository={columns.repository}
       operation={operation} covered={covered} takeEntry={takeColumnEntry} /> :
       <ChildHome />;
